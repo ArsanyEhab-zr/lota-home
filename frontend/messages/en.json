@@ -1,0 +1,420 @@
+{
+  "brand": {
+    "name": "Gazelle",
+    "nameAr": "غزال",
+    "tagline": "Modern Luxury & Timeless Products",
+    "description": "A high-end luxury brand uniting master artisanal craftsmanship with refined modern minimalism to express effortless sophistication and poise."
+  },
+  "common": {
+    "currency": "EGP",
+    "currencyCode": "EGP",
+    "addToCart": "Add to Bag",
+    "addingToCart": "Adding to Bag...",
+    "addedToCart": "Added to Bag",
+    "buyNow": "Buy Now",
+    "viewDetails": "View Details",
+    "viewProduct": "Explore Bag",
+    "viewAll": "View All",
+    "viewAllProducts": "View All Products",
+    "viewAllCollections": "Explore Collections",
+    "checkout": "Checkout",
+    "continueShopping": "Continue Shopping",
+    "backToHome": "Back to Home",
+    "backToProducts": "Back to Products",
+    "trackOrder": "Track Order",
+    "viewOrders": "Previous Orders",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "close": "Close",
+    "loading": "Loading...",
+    "search": "Search...",
+    "filter": "Filter",
+    "sort": "Sort",
+    "all": "All",
+    "quantity": "Quantity",
+    "total": "Total",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping & Delivery",
+    "freeShipping": "Free Delivery",
+    "free": "Free",
+    "items": "items",
+    "item": "item",
+    "inStock": "In Stock",
+    "outOfStock": "Temporarily Out of Stock",
+    "madeBy": "Made By",
+    "rights": "All Rights Reserved to Gazelle"
+  },
+  "nav": {
+    "home": "Home",
+    "collections": "Collections",
+    "products": "Products",
+    "about": "About Gazelle",
+    "contact": "Contact",
+    "orders": "Orders",
+    "cart": "Shopping Bag",
+    "language": "Language",
+    "menu": "Menu"
+  },
+  "theme": {
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode"
+  },
+  "hero": {
+    "tag": "New Season 2026 Collection",
+    "title": "Timeless Elegance, Redefined",
+    "subtitle": "Sculptural luxury products crafted with immaculate artisanal skill and the finest full-grain leathers for the discerning modern woman.",
+    "primaryCta": "Shop The Collection",
+    "secondaryCta": "Discover Our Story",
+    "badge1": "Hand-Selected Full-Grain Leather",
+    "badge2": "Sculptural Precision Silhouettes",
+    "badge3": "Bespoke Luxury Gift Box"
+  },
+  "about": {
+    "sectionTag": "Heritage & Philosophy",
+    "title": "Where Poise Meets Master Leathercraft",
+    "p1": "Gazelle was born from an unyielding passion to create products that stand as sculptural works of art. Inspired by the gazelle — a universal emblem of grace, speed, and refined natural beauty.",
+    "p2": "Every creation undergoes exhaustive prototyping, curated selection of supple full-grain Italian leathers, and custom-engineered hand-polished hardware to provide a lifelong companion for every milestone.",
+    "mission": {
+      "title": "Our Mission",
+      "desc": "To empower the modern woman through quintessential luxury products distinguished by understated glamour, supreme quality, and uncompromising durability."
+    },
+    "vision": {
+      "title": "Our Vision",
+      "desc": "To stand as the Middle East's preeminent luxury leather house, setting the benchmark for timeless fashion and conscious artisanal mastery."
+    }
+  },
+  "collections": {
+    "sectionTag": "Curated Anthologies",
+    "sectionTitle": "Collections Tailored to Every Mood",
+    "viewCollection": "View Collection",
+    "exploreProducts": "Explore Collection",
+    "itemsCount": "{count} products"
+  },
+  "products": {
+    "sectionTag": "Haute Leathercraft",
+    "sectionTitle": "Curated Product Collection",
+    "pageTitle": "Luxury Products",
+    "pageSubtitle": "Discover statement totes, sculpted crossbody bags, and evening clutches designed for timeless allure.",
+    "filterCategory": "Category",
+    "filterColor": "Color",
+    "filterPrice": "Price",
+    "sortBy": "Sort By",
+    "sortFeatured": "Featured",
+    "sortPriceLow": "Price: Low to High",
+    "sortPriceHigh": "Price: High to Low",
+    "sortNewest": "Newest Arrivals",
+    "allCategories": "All Categories",
+    "selectedColor": "Selected Color",
+    "dimensions": "Dimensions & Sizing",
+    "material": "Material & Leather",
+    "hardware": "Hardware",
+    "closure": "Closure",
+    "strap": "Shoulder Strap",
+    "care": "Leather Care Guide",
+    "specifications": "Product Specifications",
+    "shippingInfo": "Shipping & Complimentary Returns",
+    "shippingDetails": "Delivered within 2-4 business days across Cairo & Giza, and 3-5 days across all governorates. Complimentary luxury packaging included.",
+    "relatedTitle": "You May Also Admire",
+    "noProductsFound": "No products match your current filter selection.",
+    "clearFilters": "Reset Filters"
+  },
+  "cart": {
+    "title": "Shopping Bag",
+    "drawerTitle": "Your Bag",
+    "emptyTitle": "Your Shopping Bag is Empty",
+    "emptySubtitle": "Explore Gazelle's luxury product collection and find your next signature piece.",
+    "startShopping": "Start Shopping",
+    "itemCount": "{count} items",
+    "remove": "Remove",
+    "clear": "Clear Bag",
+    "subtotal": "Subtotal",
+    "shippingNote": "Shipping and applicable discounts calculated during checkout.",
+    "freeShippingThreshold": "Add {amount} EGP more to unlock complimentary delivery!",
+    "freeShippingUnlocked": "Congratulations! You have unlocked Complimentary Express Delivery.",
+    "proceedToCheckout": "Proceed to Checkout"
+  },
+  "checkout": {
+    "title": "Express Guest Checkout",
+    "subtitle": "Secure and instant purchase without mandatory account registration or passwords",
+    "customerInfo": "Customer Details",
+    "fullName": "Full Name",
+    "phone": "Mobile Phone Number",
+    "phonePlaceholder": "01xxxxxxxxx",
+    "email": "Email Address",
+    "deliveryAddress": "Delivery Address",
+    "selectAddress": "Select Saved Address",
+    "addNewAddress": "Add New Address",
+    "noSavedAddresses": "No saved addresses yet. Please add a delivery address.",
+    "paymentMethod": "Payment Method",
+    "paymentCard": "Debit / Credit Card (Visa, Mastercard, Meeza)",
+    "paymentCod": "Cash on Delivery (COD)",
+    "paymentWallet": "Mobile Wallets (Vodafone Cash / InstaPay)",
+    "loadingPaymentMethods": "Loading available payment methods...",
+    "paymentMethodsUnavailable": "There are no payment methods available right now.",
+    "paymentOptionUnavailable": "Unavailable",
+    "paymentOptionUnavailableDescription": "This payment method is currently unavailable. Please select Cash on Delivery.",
+    "cardDetails": "Card Information",
+    "cardNumber": "Card Number",
+    "cardExpiry": "Expiry Date (MM/YY)",
+    "cardCvc": "Security Code (CVC)",
+    "cardHolder": "Cardholder Name",
+    "walletPhone": "Wallet Mobile Number / InstaPay Handle",
+    "walletInstructions": "Transfer details will be shared after your order is confirmed.",
+    "orderSummary": "Order Summary",
+    "deliveryFee": "Delivery Fee",
+    "placeOrder": "Complete Order",
+    "processingOrder": "Processing Order...",
+    "orderNotes": "Delivery instructions (optional)",
+    "secureCheckout": "256-bit SSL encrypted and protected",
+    "agreeTermsPrefix": "By placing this order, you acknowledge that you have read and agree to our ",
+    "agreeTermsPrivacyLink": "Privacy Policy",
+    "agreeTermsConnector": " and ",
+    "agreeTermsDeliveryLink": "Delivery & Shipping Policy",
+    "agreeTermsSuffix": ".",
+    "errors": {
+      "nameRequired": "Please enter your full name",
+      "phoneRequired": "Please enter a valid mobile phone number",
+      "emailRequired": "Please enter a valid email address",
+      "addressRequired": "Please select or add a delivery address",
+      "cartEmpty": "Your shopping bag is empty",
+      "paymentFailed": "Payment could not be completed. Please try again or choose Cash on Delivery."
+    }
+  },
+  "addresses": {
+    "title": "Delivery Addresses",
+    "addAddress": "Add New Address",
+    "editAddress": "Edit Address",
+    "label": "Address Label",
+    "labelHome": "Home",
+    "labelWork": "Work",
+    "labelOther": "Other",
+    "recipientName": "Recipient Name",
+    "recipientPhone": "Recipient Phone",
+    "city": "City / Governorate",
+    "area": "District / Area",
+    "street": "Street Name",
+    "building": "Building Number",
+    "floor": "Floor / Apartment",
+    "details": "Landmark or additional directions",
+    "saveAddress": "Save & Use Address",
+    "deleteConfirm": "Are you sure you want to remove this address?",
+    "selected": "Selected for Current Order",
+    "fieldRequired": "This field is required.",
+    "saveFailed": "We could not save this address. Please review the details and try again."
+  },
+  "orders": {
+    "title": "Orders",
+    "subtitle": "View orders saved in this browser and track current shipments instantly",
+    "lookupTitle": "Find an order by reference",
+    "lookupSubtitle": "Enter the order number from your confirmation to view it on any browser.",
+    "lookupPlaceholder": "e.g. GZL-ABC1234",
+    "lookupButton": "View order",
+    "lookingUp": "Finding order...",
+    "orderNumberRequired": "Please enter your order number.",
+    "lookupNotFound": "We could not find an order with that number.",
+    "lookupFailed": "We could not look up this order. Please try again.",
+    "lookupSuccess": "Order found and saved to this browser.",
+    "browserOrdersNotice": "Orders placed or found here are saved automatically in this browser. No phone verification is required.",
+    "savedOrdersTitle": "Saved in this browser",
+    "savedOrdersSubtitle": "Your recent orders stay available on this device.",
+    "noOrders": "No orders are saved in this browser yet.",
+    "orderNumber": "Order Number",
+    "orderDate": "Order Date",
+    "orderStatus": "Order Status",
+    "paymentStatus": "Payment Status",
+    "paid": "Paid Online",
+    "pendingPayment": "Pending / Cash on Delivery",
+    "status": {
+      "Pending": "Pending Review",
+      "Confirmed": "Order Confirmed",
+      "Preparing": "Preparing & Bespoke Packaging",
+      "Shipped": "Dispatched to Courier",
+      "Out for Delivery": "Out for Delivery",
+      "Delivered": "Delivered",
+      "Cancelled": "Cancelled"
+    },
+    "timeline": {
+      "placed": "Order Placed",
+      "confirmed": "Confirmed",
+      "preparing": "Preparing",
+      "shipped": "Shipped",
+      "outForDelivery": "Out for Delivery",
+      "delivered": "Delivered"
+    },
+    "orderDetails": "Order Details",
+    "deliveryTo": "Delivered To",
+    "itemsOrdered": "Items Ordered"
+  },
+  "orderSuccess": {
+    "title": "Thank You for Choosing Gazelle",
+    "subtitle": "Your order has been successfully placed and is being prepared with supreme care.",
+    "orderIdLabel": "Your Order Reference",
+    "emailConfirmNotice": "Confirmation and tracking updates have been sent via SMS & Email.",
+    "trackOrderCta": "Track Shipment Status",
+    "continueShoppingCta": "Continue Exploring Store"
+  },
+  "contact": {
+    "sectionTag": "Concierge Service",
+    "title": "Contact Gazelle Concierge",
+    "subtitle": "Our client advisors are at your service for styling inquiries, orders, and bespoke requests.",
+    "formTitle": "Send Us a Message",
+    "name": "Full Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "message": "Your Message or Inquiry",
+    "send": "Send Message",
+    "sending": "Sending...",
+    "successMessage": "Thank you for contacting us! Our client concierge will respond promptly.",
+    "infoTitle": "Direct Client Care",
+    "emailLabel": "Email Concierge",
+    "phoneLabel": "Direct Phone",
+    "whatsappLabel": "WhatsApp Client Care",
+    "addressLabel": "Address",
+    "facebookLabel": "Official Facebook Page",
+    "hours": "Working Hours: Daily 10:00 AM – 10:00 PM (Cairo Time)",
+    "whatsappDirect": "Chat on WhatsApp"
+  },
+  "footer": {
+    "description": "The premier luxury house for designer products. Uniting master craftsmanship and modern silhouettes for timeless sophistication.",
+    "quickLinks": "Quick Links",
+    "collections": "Collections",
+    "customerCare": "Customer Care",
+    "contactUs": "Contact Us",
+    "copyright": "All Rights Reserved to Gazelle © 2026",
+    "madeBy": "Made By",
+    "marketopia": "Marketopia",
+    "addressLabel": "Address",
+    "privacyPolicy": "Privacy Policy",
+    "deliveryShippingPolicy": "Delivery & Shipping Policy"
+  },
+  "privacyPolicy": {
+    "eyebrow": "Legal & Privacy",
+    "title": "Privacy Policy",
+    "intro": "This Privacy Policy explains how Gazelle handles personal information when you browse our website, contact us, or place an order.",
+    "lastUpdatedLabel": "Last updated",
+    "lastUpdated": "September 2, 2026",
+    "sections": [
+      {
+        "title": "1. Scope of this policy",
+        "paragraphs": [
+          "This policy applies to information collected through the Gazelle website and its related customer-service channels when you use our services or place an order.",
+          "It does not cover the practices of third-party websites or services, including payment providers, which are governed by their own policies."
+        ]
+      },
+      {
+        "title": "2. Information we may collect",
+        "paragraphs": [
+          "We collect information that is reasonably needed to provide the services you request."
+        ],
+        "items": [
+          "Contact information you provide, such as your name, mobile number, email address, and delivery address.",
+          "Order information, including purchased items, delivery preferences, and communication about your order.",
+          "Messages and other information you voluntarily send through our contact channels.",
+          "Limited technical information generated through use of the website, such as device or browser information, where it is collected by the website or its service providers."
+        ]
+      },
+      {
+        "title": "3. How we use information",
+        "items": [
+          "Process, confirm, fulfil, and deliver your order.",
+          "Contact you about your order, delivery, payment status, or customer-service request.",
+          "Maintain the security and proper operation of our website, prevent misuse, and meet applicable legal obligations.",
+          "Improve our products, website, and customer experience."
+        ]
+      },
+      {
+        "title": "4. Online payments",
+        "paragraphs": [
+          "When Paymob online payments are enabled, card and wallet payments are completed through Paymob's payment flow. Paymob's handling of payment information is governed by its own terms and privacy practices; please review those practices before choosing an online payment method."
+        ]
+      },
+      {
+        "title": "5. When information may be shared",
+        "paragraphs": [
+          "We may share information only when necessary to provide the requested service, including with payment providers such as Paymob, delivery partners, and service providers that support our website or operations. We may also disclose information where required by law or to protect our rights, customers, or services."
+        ]
+      },
+      {
+        "title": "6. Security",
+        "paragraphs": [
+          "We use reasonable administrative and technical measures to protect personal information. However, no method of transmitting or storing information online can be guaranteed to be completely secure."
+        ]
+      },
+      {
+        "title": "7. Data retention",
+        "paragraphs": [
+          "We keep personal information for as long as reasonably necessary for the purposes described in this policy, including order fulfilment, customer support, record keeping, and legal obligations."
+        ]
+      },
+      {
+        "title": "8. Your choices and how to contact us",
+        "paragraphs": [
+          "You may contact us to ask about the personal information associated with an order or to request an applicable correction or deletion. Requests may be subject to legal, accounting, operational, or security requirements. Please use the contact details shown on our Contact page."
+        ]
+      },
+      {
+        "title": "9. Updates to this policy",
+        "paragraphs": [
+          "We may update this policy when our services or legal requirements change. The current version will always be published on this page with its latest update date."
+        ]
+      }
+    ]
+  },
+  "deliveryShippingPolicy": {
+    "eyebrow": "Orders & Delivery",
+    "title": "Delivery & Shipping Policy",
+    "intro": "This policy explains how delivery is arranged for orders placed through Gazelle and what you can expect before your order reaches you.",
+    "lastUpdatedLabel": "Last updated",
+    "lastUpdated": "September 2, 2026",
+    "sections": [
+      {
+        "title": "1. Delivery areas and address details",
+        "paragraphs": [
+          "Available delivery areas, delivery options, and any applicable fees are shown during checkout based on the order and the delivery address you provide. Please enter complete and accurate contact and address details so we can process your order."
+        ]
+      },
+      {
+        "title": "2. Estimated delivery times",
+        "paragraphs": [
+          "Delivery estimates begin after an order is confirmed and are provided as guidance, not a guaranteed arrival time."
+        ],
+        "items": [
+          "Cairo and Giza: approximately 2–4 business days.",
+          "Other locations: approximately 3–5 business days."
+        ]
+      },
+      {
+        "title": "3. Delivery fees",
+        "paragraphs": [
+          "The delivery fee, if applicable, is displayed at checkout before you complete your order. Fees may vary depending on the delivery destination and the details of the order."
+        ]
+      },
+      {
+        "title": "4. Order processing and confirmation",
+        "paragraphs": [
+          "We may contact you to verify order or delivery details when needed before dispatch. Please keep the phone number provided with the order available so delivery-related questions can be resolved promptly."
+        ]
+      },
+      {
+        "title": "5. Delivery attempts and changes",
+        "paragraphs": [
+          "If delivery cannot be completed because the address or contact details are inaccurate, or the recipient is unavailable, we may need to contact you to arrange the next step. Contact us as soon as possible if you need to correct delivery details after placing an order."
+        ]
+      },
+      {
+        "title": "6. Delays outside our control",
+        "paragraphs": [
+          "Delivery times can be affected by factors outside our control, including weather, public holidays, courier capacity, or other operational circumstances. We will work to keep you informed when a material delay is known."
+        ]
+      },
+      {
+        "title": "7. Questions and updates",
+        "paragraphs": [
+          "For help with an order or delivery, please use the contact details on our Contact page. We may update this policy from time to time; the latest version will be published here with its update date."
+        ]
+      }
+    ]
+  }
+}
