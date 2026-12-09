@@ -5,7 +5,6 @@ namespace App\Filament\Resources\Products;
 use App\Filament\Resources\Concerns\HasCatalogTranslations;
 use App\Filament\Resources\Products\Pages\ManageProducts;
 use App\Models\Category;
-use App\Models\Collection;
 use App\Models\Product;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
@@ -79,7 +78,7 @@ class ProductResource extends Resource
 
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()->with(['collection', 'category', 'images', 'variants']);
+        return parent::getEloquentQuery()->with(['category', 'images', 'variants']);
     }
 
     public static function form(Schema $schema): Schema
@@ -124,13 +123,6 @@ class ProductResource extends Resource
                                             ->maxLength(255)
                                             ->unique(ignoreRecord: true)
                                             ->helperText(static::ui('يُنشأ تلقائيًا ويمكن تعديله يدويًا.', 'Generated automatically; you can edit it if needed.')),
-                                        Select::make('collection_id')
-                                            ->label(static::ui('المجموعة', 'Collection'))
-                                            ->relationship('collection', 'title_ar')
-                                            ->getOptionLabelFromRecordUsing(static fn (Collection $record): string => static::localized($record, 'title'))
-                                            ->searchable(['title_ar', 'title_en'])
-                                            ->preload()
-                                            ->placeholder(static::ui('بدون مجموعة', 'No collection')),
                                         Select::make('category_id')
                                             ->label(static::ui('التصنيف', 'Category'))
                                             ->relationship('category', 'name_ar')
@@ -317,10 +309,6 @@ class ProductResource extends Resource
                     ->searchable(['title_ar', 'title_en', 'slug'])
                     ->sortable(['title_ar', 'title_en'])
                     ->limit(55),
-                TextColumn::make('collection')
-                    ->label(static::ui('المجموعة', 'Collection'))
-                    ->state(static fn (Product $record): string => $record->collection ? static::localized($record->collection, 'title') : '—')
-                    ->toggleable(),
                 TextColumn::make('category')
                     ->label(static::ui('التصنيف', 'Category'))
                     ->state(static fn (Product $record): string => $record->category ? static::localized($record->category, 'name') : '—')
@@ -346,11 +334,6 @@ class ProductResource extends Resource
                     ->label(static::ui('ظاهر', 'Visible')),
             ])
             ->filters([
-                SelectFilter::make('collection_id')
-                    ->label(static::ui('المجموعة', 'Collection'))
-                    ->relationship('collection', 'title_ar')
-                    ->getOptionLabelFromRecordUsing(static fn (Collection $record): string => static::localized($record, 'title'))
-                    ->searchable(),
                 SelectFilter::make('category_id')
                     ->label(static::ui('التصنيف', 'Category'))
                     ->relationship('category', 'name_ar')

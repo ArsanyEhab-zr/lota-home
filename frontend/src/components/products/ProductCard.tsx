@@ -6,7 +6,7 @@ import { Link } from "@/i18n/routing";
 import { useLocale, useTranslations } from "next-intl";
 import { Product } from "@/types";
 import { useCart } from "@/context/CartContext";
-import { RiShoppingBag3Line, RiEyeLine } from "react-icons/ri";
+import { RiShoppingCart2Line, RiEyeLine, RiSparklingLine } from "react-icons/ri";
 import { getSafeHttpUrl } from "@/lib/siteContent";
 import { CatalogImagePlaceholder } from "@/components/ui/CatalogImagePlaceholder";
 
@@ -51,17 +51,22 @@ export function ProductCard({ product, priority = false, onOpen }: ProductCardPr
     addItem(product, selectedVariant, 1);
   };
 
+  const hasDiscount = Boolean(product.compareAtPrice && product.compareAtPrice > product.price);
+  const discountPercent = hasDiscount
+    ? Math.round((((product.compareAtPrice ?? 0) - product.price) / (product.compareAtPrice ?? 1)) * 100)
+    : 0;
+
   return (
     <div
-      className="group relative flex flex-col bg-[var(--bg-card)] border border-[var(--accent-sand)]/70 hover:border-[var(--accent-gold-deep)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl"
+      className="group relative flex flex-col rounded-3xl bg-[var(--bg-card)] border border-[var(--border-subtle)] shadow-xs transition-all duration-400 ease-out hover:-translate-y-2 hover:shadow-2xl hover:shadow-[var(--shadow-color)] hover:border-[var(--brand-primary)]/40 overflow-hidden"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* Product Image Container */}
+      {/* Product Image Container (Aspect Square for Homeware & Appliances) */}
       <Link
         href={`/products/${product.slug}`}
         onNavigate={onOpen}
-        className="relative block w-full aspect-4/5 overflow-hidden bg-[var(--bg-secondary)]"
+        className="relative block w-full aspect-square overflow-hidden bg-[var(--bg-secondary)]"
       >
         {displayImage ? (
           <Image
@@ -76,33 +81,34 @@ export function ProductCard({ product, priority = false, onOpen }: ProductCardPr
           <CatalogImagePlaceholder />
         )}
 
-        {/* Badges */}
-        <div className="absolute top-3 start-3 flex flex-col gap-1.5 z-10">
+        {/* Badges (New & Discount Badges in Peach / Coral) */}
+        <div className="absolute top-3 start-3 flex flex-wrap gap-1.5 z-10 pointer-events-none">
           {product.isNew && (
-            <span className="bg-[var(--bg-dark)] text-[var(--text-light)] text-[10px] uppercase tracking-widest font-semibold px-2.5 py-1 shadow-xs transition-transform duration-300 group-hover:scale-105">
+            <span className="flex items-center gap-1 rounded-full bg-[var(--accent-peach)] text-white text-[11px] font-bold px-3 py-1 shadow-xs tracking-wide backdrop-blur-2xs">
+              <RiSparklingLine className="h-3 w-3" />
               {isRtl ? "جديد" : "New"}
             </span>
           )}
-          {product.compareAtPrice && product.compareAtPrice > product.price && (
-            <span className="bg-[var(--accent-gold-dark)] text-[var(--text-on-accent)] text-[10px] uppercase tracking-widest font-semibold px-2.5 py-1 shadow-xs transition-transform duration-300 group-hover:scale-105">
-              {isRtl ? "عرض خاص" : "Exclusive"}
+          {hasDiscount && (
+            <span className="rounded-full bg-[var(--accent-coral)] text-white text-[11px] font-bold px-3 py-1 shadow-xs tracking-wide">
+              {isRtl ? `خصم ${discountPercent}%` : `-${discountPercent}% OFF`}
             </span>
           )}
         </div>
 
-        {/* Hover Quick Actions */}
-        <div className="media-action-overlay absolute inset-x-0 bottom-0 flex translate-y-3 items-center justify-center gap-2 p-3 opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100">
+        {/* Quick Action Overlay on Hover */}
+        <div className="absolute inset-x-0 bottom-0 flex translate-y-3 items-center justify-center gap-2 p-3.5 opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 bg-gradient-to-t from-black/60 via-black/25 to-transparent backdrop-blur-2xs">
           <button
             onClick={handleQuickAdd}
             disabled={!canAddToCart}
-            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 bg-[var(--bg-primary)] text-[var(--text-primary)] text-xs font-serif uppercase tracking-wider font-semibold hover:bg-[var(--accent-gold-medium)] hover:text-[var(--bg-primary)] active:scale-95 transition-all duration-200 cursor-pointer shadow-md disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[var(--brand-primary)] text-white text-xs font-bold hover:bg-[var(--brand-primary-light)] active:scale-95 transition-all duration-200 cursor-pointer shadow-md disabled:cursor-not-allowed disabled:opacity-50"
             title={t("addToCart")}
           >
-            <RiShoppingBag3Line className="w-4 h-4" />
+            <RiShoppingCart2Line className="w-4 h-4" />
             <span>{t("addToCart")}</span>
           </button>
           <span
-            className="p-2.5 bg-[var(--bg-primary)] text-[var(--text-primary)] hover:bg-[var(--accent-gold-medium)] hover:text-[var(--bg-primary)] active:scale-95 transition-all duration-200 shadow-md cursor-pointer"
+            className="p-2.5 rounded-xl bg-white/95 dark:bg-[var(--bg-card)]/95 text-[var(--text-primary)] hover:bg-white dark:hover:bg-[var(--bg-elevated)] active:scale-95 transition-all duration-200 shadow-md cursor-pointer ring-1 ring-[var(--border-subtle)]"
             title={t("viewDetails")}
           >
             <RiEyeLine className="w-4 h-4" />
@@ -110,36 +116,42 @@ export function ProductCard({ product, priority = false, onOpen }: ProductCardPr
         </div>
       </Link>
 
-      {/* Product Details Info */}
-      <div className="p-5 flex-1 flex flex-col justify-between">
+      {/* Product Information */}
+      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
         <div>
-          {/* Category */}
+          {/* Category Pill */}
           {category ? (
-            <div className="flex items-center justify-between gap-2 mb-2">
-              <span className="text-[11px] uppercase tracking-wider text-[var(--text-muted)] font-medium">
+            <div className="mb-2">
+              <span className="inline-block text-[11px] font-semibold text-[var(--brand-secondary)] bg-[var(--brand-mint)]/60 dark:bg-[var(--brand-mint)]/80 px-2.5 py-0.5 rounded-full border border-[var(--brand-secondary)]/15">
                 {category}
               </span>
             </div>
           ) : null}
 
           {/* Product Title */}
-          <h3 className="font-serif text-base sm:text-lg font-medium text-[var(--text-primary)] leading-snug group-hover:text-[var(--accent-gold)] transition-colors duration-300 line-clamp-1 mb-1.5">
-            <Link href={`/products/${product.slug}`} onNavigate={onOpen}>{title}</Link>
+          <h3 className="font-sans text-base sm:text-lg font-bold text-[var(--text-primary)] leading-snug group-hover:text-[var(--brand-primary)] dark:group-hover:text-[var(--brand-primary-light)] transition-colors duration-200 line-clamp-1 mb-1">
+            <Link href={`/products/${product.slug}`} onNavigate={onOpen}>
+              {title}
+            </Link>
           </h3>
 
-          {/* Short Tagline */}
-          <p className="text-xs text-[var(--text-secondary)] line-clamp-1 mb-3">{tagline}</p>
+          {/* Tagline / Subtitle */}
+          {tagline ? (
+            <p className="text-xs text-[var(--text-secondary)] line-clamp-1 mb-3">
+              {tagline}
+            </p>
+          ) : null}
         </div>
 
-        {/* Pricing & Mobile Action */}
-        <div className="pt-3 border-t border-[var(--accent-sand)]/60 flex items-center justify-between">
-          <div className="flex items-baseline gap-2">
-            <span className="font-serif font-bold text-base text-[var(--text-primary)]">
+        {/* Pricing & Link */}
+        <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
+          <div className="flex items-baseline gap-1.5 flex-wrap">
+            <span className="font-sans font-bold text-base sm:text-lg text-[var(--brand-primary)] dark:text-[var(--brand-primary-light)]">
               {product.price.toLocaleString()} {product.currency}
             </span>
-            {product.compareAtPrice && product.compareAtPrice > product.price && (
-              <span className="text-xs text-[var(--text-muted)] line-through">
-                {product.compareAtPrice.toLocaleString()} {product.currency}
+            {hasDiscount && (
+              <span className="text-xs text-[var(--text-muted)] line-through font-medium">
+                {product.compareAtPrice?.toLocaleString()} {product.currency}
               </span>
             )}
           </div>
@@ -147,10 +159,12 @@ export function ProductCard({ product, priority = false, onOpen }: ProductCardPr
           <Link
             href={`/products/${product.slug}`}
             onNavigate={onOpen}
-            className="text-xs uppercase tracking-wider font-semibold text-[var(--accent-gold)] hover:text-[var(--text-primary)] transition-colors inline-flex items-center gap-1 group/link"
+            className="rounded-lg px-2.5 py-1 text-xs font-semibold text-[var(--brand-secondary)] hover:bg-[var(--brand-mint)]/40 hover:text-[var(--brand-primary)] transition-all inline-flex items-center gap-1 group/link"
           >
             <span>{t("viewDetails")}</span>
-            <span className="inline-block transition-transform duration-300 group-hover/link:translate-x-1">→</span>
+            <span className="inline-block transition-transform duration-200 group-hover/link:translate-x-1">
+              {isRtl ? "←" : "→"}
+            </span>
           </Link>
         </div>
       </div>

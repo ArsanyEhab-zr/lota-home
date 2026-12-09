@@ -21,25 +21,25 @@ export function QuantitySelector({
 }: QuantitySelectorProps) {
   return (
     <div
-      className={`inline-flex items-center border border-[var(--border-strong)]/20 bg-[var(--bg-card)] ${className}`}
+      className={`inline-flex items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-1 shadow-2xs ${className}`}
     >
       <button
         type="button"
         onClick={onDecrease}
         disabled={quantity <= min}
-        className="w-9 h-10 flex items-center justify-center text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] disabled:opacity-30 disabled:hover:bg-transparent transition-colors cursor-pointer text-base font-medium"
+        className="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--brand-primary)] hover:bg-[var(--bg-card)] hover:shadow-2xs disabled:opacity-30 disabled:hover:bg-transparent transition-all cursor-pointer text-base font-bold select-none active:scale-95"
         aria-label="Decrease quantity"
       >
         −
       </button>
-      <span className="w-10 text-center text-sm font-medium text-[var(--text-primary)] select-none">
+      <span className="w-10 text-center text-sm font-bold text-[var(--brand-primary)] select-none font-sans">
         {quantity}
       </span>
       <button
         type="button"
         onClick={onIncrease}
         disabled={quantity >= max}
-        className="w-9 h-10 flex items-center justify-center text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] disabled:opacity-30 disabled:hover:bg-transparent transition-colors cursor-pointer text-base font-medium"
+        className="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--brand-primary)] hover:bg-[var(--bg-card)] hover:shadow-2xs disabled:opacity-30 disabled:hover:bg-transparent transition-all cursor-pointer text-base font-bold select-none active:scale-95"
         aria-label="Increase quantity"
       >
         +

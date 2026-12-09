@@ -53,8 +53,14 @@ export function AboutSection() {
   const visionTitle = contentText(about?.visionTitle);
   const visionDescription = contentText(about?.visionDescription);
   const showImages = about?.showImages !== false;
-  const primaryImage = showImages ? getSafeHttpUrl(about?.primaryImage) : undefined;
-  const secondaryImage = showImages ? getSafeHttpUrl(about?.secondaryImage) : undefined;
+  const customPrimary = showImages ? getSafeHttpUrl(about?.primaryImage) : undefined;
+  const primaryImage =
+    customPrimary ||
+    "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1600&auto=format&fit=crop";
+  const customSecondary = showImages ? getSafeHttpUrl(about?.secondaryImage) : undefined;
+  const secondaryImage =
+    customSecondary ||
+    "https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=800&auto=format&fit=crop";
   const direction = contentDirection(about);
   const isRtl = direction === "rtl" || (!direction && locale === "ar");
   const ArrowIcon = isRtl ? RiArrowLeftLine : RiArrowRightLine;
@@ -82,7 +88,7 @@ export function AboutSection() {
             transition={{ duration: 0.9, ease: [0.21, 0.47, 0.32, 0.98] }}
             className="relative lg:col-span-6"
           >
-            <div className="relative aspect-4/5 w-full overflow-hidden border border-[var(--accent-sand)] bg-[var(--bg-secondary)] shadow-xl">
+            <div className="relative aspect-4/5 w-full overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] shadow-2xl shadow-[#0f3d46]/10">
               <Image
                 src={primaryImage}
                 alt={title ?? ""}
@@ -98,7 +104,7 @@ export function AboutSection() {
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute -bottom-8 -end-8 hidden aspect-square w-1/2 overflow-hidden border-4 border-[var(--bg-primary)] bg-[var(--bg-card)] shadow-2xl sm:block"
+                className="absolute -bottom-6 -end-6 hidden aspect-square w-1/2 overflow-hidden rounded-2xl border-4 border-white bg-[var(--bg-card)] shadow-2xl sm:block"
               >
                 <Image
                   src={secondaryImage}

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Order } from "@/types";
 import { Link } from "@/i18n/routing";
 import { useLocale, useTranslations } from "next-intl";
+import { getSafeHttpUrl } from "@/lib/siteContent";
 import { trackMetaEvent } from "@/lib/metaPixel";
 import { claimPendingMetaPurchase } from "@/lib/metaPurchase";
 import {
@@ -12,7 +13,7 @@ import {
   RiTruckLine,
   RiArrowRightLine,
   RiArrowLeftLine,
-  RiShoppingBag3Line,
+  RiShoppingCart2Line,
 } from "react-icons/ri";
 
 export function OrderSuccessView({ order }: { order: Order }) {
@@ -35,13 +36,13 @@ export function OrderSuccessView({ order }: { order: Order }) {
   const ArrowIcon = isRtl ? RiArrowLeftLine : RiArrowRightLine;
 
   return (
-    <div className="max-w-3xl mx-auto py-12 px-4 sm:px-6 space-y-10">
+    <div className="max-w-3xl mx-auto py-12 px-4 sm:px-6 space-y-8">
       {/* Celebration Header */}
       <div className="text-center space-y-3">
-        <div className="w-16 h-16 rounded-full bg-[var(--bg-secondary)] border border-[var(--accent-gold-deep)] text-[var(--accent-gold)] flex items-center justify-center mx-auto shadow-md animate-bounce">
+        <div className="w-16 h-16 rounded-full bg-[var(--brand-mint)] border border-[var(--brand-mint)] text-[var(--brand-primary)] flex items-center justify-center mx-auto shadow-sm">
           <RiCheckboxCircleLine className="w-10 h-10" />
         </div>
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">
+        <h1 className="text-3xl sm:text-4xl font-bold text-[var(--brand-primary)]">
           {t("title")}
         </h1>
         <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-xl mx-auto leading-relaxed">
@@ -50,11 +51,11 @@ export function OrderSuccessView({ order }: { order: Order }) {
       </div>
 
       {/* Order Badge Card */}
-      <div className="p-6 bg-[var(--bg-card)] border border-[var(--accent-gold-deep)] shadow-md space-y-4 text-center">
-        <span className="text-xs uppercase tracking-widest text-[var(--text-muted)]">
+      <div className="p-6 bg-[var(--bg-card)] rounded-2xl border border-[var(--border-subtle)] shadow-xs space-y-4 text-center">
+        <span className="text-xs uppercase tracking-wider text-[var(--text-muted)] font-medium">
           {t("orderIdLabel")}
         </span>
-        <h2 className="font-mono text-2xl sm:text-3xl font-bold text-[var(--text-primary)] tracking-wider">
+        <h2 className="font-mono text-2xl sm:text-3xl font-bold text-[var(--brand-primary)] tracking-wider">
           {order.orderNumber}
         </h2>
         <p className="text-xs text-[var(--text-secondary)]">{t("emailConfirmNotice")}</p>
@@ -62,7 +63,7 @@ export function OrderSuccessView({ order }: { order: Order }) {
         {/* Payment Confirmation Banner */}
         <div className="pt-2">
           {order.paymentStatus === "Paid" ? (
-            <div className="inline-flex items-center gap-2 px-4 py-2 border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 text-xs font-semibold rounded-full">
+            <div className="inline-flex items-center gap-2 px-4 py-2 border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-semibold rounded-full">
               <RiCheckboxCircleLine className="w-4 h-4" />
               <span>
                 {locale === "ar"
@@ -71,7 +72,7 @@ export function OrderSuccessView({ order }: { order: Order }) {
               </span>
             </div>
           ) : order.paymentMethod === "cod" ? (
-            <div className="inline-flex items-center gap-2 px-4 py-2 border border-[var(--accent-sand)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] text-xs font-semibold rounded-full">
+            <div className="inline-flex items-center gap-2 px-4 py-2 border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--brand-primary)] text-xs font-semibold rounded-full">
               <span>
                 {locale === "ar"
                   ? "طريقة الدفع: نقدًا عند الاستلام"
@@ -79,7 +80,7 @@ export function OrderSuccessView({ order }: { order: Order }) {
               </span>
             </div>
           ) : (
-            <div className="inline-flex items-center gap-2 px-4 py-2 border border-amber-500/40 bg-amber-500/10 text-amber-300 text-xs font-semibold rounded-full">
+            <div className="inline-flex items-center gap-2 px-4 py-2 border border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300 text-xs font-semibold rounded-full">
               <span>
                 {locale === "ar"
                   ? "حالة الدفع: قيد التأكيد"
@@ -91,38 +92,38 @@ export function OrderSuccessView({ order }: { order: Order }) {
       </div>
 
       {/* Summary Box */}
-      <div className="bg-[var(--bg-card)] p-6 sm:p-8 border border-[var(--accent-sand)] shadow-xs space-y-6">
-        <div className="flex justify-between items-center border-b border-[var(--accent-sand)] pb-4">
-          <h3 className="font-serif text-base font-bold text-[var(--text-primary)]">
+      <div className="bg-[var(--bg-card)] p-6 sm:p-8 rounded-2xl border border-[var(--border-subtle)] shadow-xs space-y-6">
+        <div className="flex justify-between items-center border-b border-[var(--border-subtle)] pb-4">
+          <h3 className="text-base font-bold text-[var(--brand-primary)]">
             {to("orderDetails")}
           </h3>
-          <span className="font-serif text-base font-bold text-[var(--text-primary)]">
+          <span className="text-base font-bold text-[var(--brand-primary)]">
             {order.total.toLocaleString()} {order.currency}
           </span>
         </div>
 
         {/* Ordered items preview */}
-        <div className="divide-y divide-[var(--accent-sand)]/60">
+        <div className="divide-y divide-[var(--border-subtle)]">
           {order.items.map((item, idx) => (
-            <div key={idx} className="py-3 first:pt-0 last:pb-0 flex items-center gap-3.5">
-              <div className="relative w-14 h-16 bg-[var(--bg-primary)] border border-[var(--accent-sand)] shrink-0 overflow-hidden">
+            <div key={idx} className="py-3.5 first:pt-0 last:pb-0 flex items-center gap-4">
+              <div className="relative w-16 h-16 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] shrink-0 overflow-hidden">
                 <Image
-                  src={item.image}
+                  src={getSafeHttpUrl(item.image) || "/logo.png"}
                   alt={isRtl ? item.productTitleAr : item.productTitle}
                   fill
-                  sizes="56px"
+                  sizes="64px"
                   className="object-cover object-center"
                 />
               </div>
               <div className="flex-1 min-w-0">
-                <h4 className="font-serif text-xs font-semibold text-[var(--text-primary)] truncate">
+                <h4 className="text-xs sm:text-sm font-semibold text-[var(--text-primary)] truncate">
                   {isRtl ? item.productTitleAr : item.productTitle}
                 </h4>
-                <p className="text-[11px] text-[var(--text-muted)]">
+                <p className="text-xs text-[var(--text-muted)] mt-0.5">
                   {isRtl ? item.variantNameAr : item.variantName} × {item.quantity}
                 </p>
               </div>
-              <span className="text-xs font-bold font-serif text-[var(--text-primary)]">
+              <span className="text-xs sm:text-sm font-bold text-[var(--brand-primary)]">
                 {item.totalPrice.toLocaleString()} {order.currency}
               </span>
             </div>
@@ -130,18 +131,18 @@ export function OrderSuccessView({ order }: { order: Order }) {
         </div>
 
         {/* Address */}
-        <div className="pt-4 border-t border-[var(--accent-sand)] text-xs text-[var(--text-secondary)] space-y-1">
-          <span className="font-bold text-[var(--text-primary)] block mb-1">{to("deliveryTo")}:</span>
+        <div className="pt-4 border-t border-[var(--border-subtle)] text-xs text-[var(--text-secondary)] space-y-1">
+          <span className="font-bold text-[var(--brand-primary)] block mb-1">{to("deliveryTo")}:</span>
           <p>{order.deliveryAddress.fullName} ({order.deliveryAddress.phone})</p>
           <p>{order.deliveryAddress.street}, {order.deliveryAddress.city}</p>
         </div>
       </div>
 
       {/* Action Buttons */}
-      <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
         <Link
           href={`/orders/${order.orderNumber}`}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-[var(--bg-dark)] text-[var(--text-light)] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[var(--accent-gold-dark)] transition-colors shadow-lg"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[var(--brand-primary)] text-white text-xs font-bold rounded-2xl hover:bg-[var(--brand-primary-dark)] active:scale-98 transition-all duration-200 shadow-md cursor-pointer"
         >
           <RiTruckLine className="w-4 h-4" />
           <span>{t("trackOrderCta")}</span>
@@ -150,9 +151,9 @@ export function OrderSuccessView({ order }: { order: Order }) {
 
         <Link
           href="/products"
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-[var(--bg-primary)] border border-[var(--border-strong)]/30 text-[var(--text-primary)] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[var(--bg-secondary)] transition-colors"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--brand-primary)] text-xs font-bold rounded-2xl hover:bg-[var(--bg-secondary)] active:scale-98 transition-all duration-200 cursor-pointer"
         >
-          <RiShoppingBag3Line className="w-4 h-4" />
+          <RiShoppingCart2Line className="w-4 h-4" />
           <span>{t("continueShoppingCta")}</span>
         </Link>
       </div>

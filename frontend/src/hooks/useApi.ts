@@ -12,7 +12,6 @@ import {
 import {
   Address,
   AddressInput,
-  Collection,
   DeliveryCity,
   Order,
   PaymentMethod,
@@ -60,7 +59,6 @@ export interface SiteSettings {
 export interface HomeContent {
   hero?: Record<string, unknown>;
   about?: Record<string, unknown>;
-  collections?: Collection[];
   products?: Product[];
   contact?: Record<string, unknown>;
   footer?: Record<string, unknown>;
@@ -69,7 +67,6 @@ export interface HomeContent {
 }
 
 export interface ProductFilters {
-  collection?: string;
   category?: string;
   search?: string;
   sort?: string;
@@ -87,7 +84,6 @@ function localizedQueryKey(name: string, locale: ApiLocale, input?: unknown) {
 
 function productParams(filters?: ProductFilters): ApiQueryParams {
   return {
-    collection: filters?.collection,
     category: filters?.category,
     search: filters?.search,
     sort: filters?.sort,
@@ -136,29 +132,6 @@ export function useProduct(slug: string) {
     queryFn: () =>
       apiClient.get<ApiResponse<Product> & { related: Product[] }>(
         `/products/${encodeURIComponent(slug)}`,
-        { locale }
-      ),
-    enabled: Boolean(slug),
-  });
-}
-
-export function useCollections() {
-  const locale = useApiLocale();
-
-  return useQuery<ApiResponse<Collection[]>>({
-    queryKey: localizedQueryKey("collections", locale),
-    queryFn: () => apiClient.get<ApiResponse<Collection[]>>("/collections", { locale }),
-  });
-}
-
-export function useCollection(slug: string) {
-  const locale = useApiLocale();
-
-  return useQuery<ApiResponse<Collection> & { products: Product[] }>({
-    queryKey: localizedQueryKey("collection", locale, slug),
-    queryFn: () =>
-      apiClient.get<ApiResponse<Collection> & { products: Product[] }>(
-        `/collections/${encodeURIComponent(slug)}`,
         { locale }
       ),
     enabled: Boolean(slug),
@@ -290,6 +263,9 @@ export function useCreateOrder() {
       }),
     onSuccess: (data) => {
       saveOrderToBrowser(data.data);
+      for (const key of ["products", "product", "home"]) {
+        void queryClient.invalidateQueries({ queryKey: [key] });
+      }
       const phone = data.data?.customer?.phone;
 
       if (phone) {

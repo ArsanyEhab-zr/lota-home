@@ -31,9 +31,12 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
-            ->brandName('Gazelle')
+            ->brandName('لؤطة هوم')
+            ->brandLogo(asset('logo.png'))
+            ->brandLogoHeight('2.75rem')
+            ->favicon(asset('favicon.ico'))
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => Color::hex('#0f3d46'),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
@@ -52,7 +55,7 @@ class AdminPanelProvider extends PanelProvider
             ->renderHook(
                 PanelsRenderHook::HEAD_START,
                 fn (): HtmlString => new HtmlString(sprintf(
-                    '<script>document.documentElement.lang=%1$s;document.documentElement.dir=%2$s;</script><style>html[dir="rtl"] .fi-main,html[dir="rtl"] .fi-sidebar,html[dir="rtl"] .fi-topbar{font-family:Tahoma,Arial,sans-serif}</style>',
+                    '<script>document.documentElement.lang=%1$s;document.documentElement.dir=%2$s;</script><style>html[dir="rtl"] .fi-main,html[dir="rtl"] .fi-sidebar,html[dir="rtl"] .fi-topbar{font-family:Cairo,Tajawal,Tahoma,Arial,sans-serif}</style>',
                     json_encode(app()->getLocale()),
                     json_encode(app()->getLocale() === 'ar' ? 'rtl' : 'ltr'),
                 )),

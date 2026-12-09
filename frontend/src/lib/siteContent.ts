@@ -62,7 +62,6 @@ export interface FooterContent extends ContentMeta {
 export interface NavigationContent extends ContentMeta {
   home?: string;
   products?: string;
-  collections?: string;
   about?: string;
   contact?: string;
   orders?: string;
@@ -115,8 +114,7 @@ export function contentText(value: unknown): string | undefined {
 }
 
 /**
- * Collection descriptions come from a rich-text CMS field but are displayed as
- * short summaries. Convert them to safe plain text so editor markup such as
+ * Convert CMS descriptions to safe plain text so editor markup such as
  * an empty `<p></p>` never appears visibly on a storefront card.
  */
 export function contentPlainText(value: unknown): string | undefined {
@@ -152,12 +150,45 @@ export function getSafeHttpUrl(value: unknown): string | undefined {
 
   if (!href) return undefined;
 
+  // 1. If already a full URL with protocol
   try {
     const url = new URL(href);
-    return url.protocol === "http:" || url.protocol === "https:" ? url.toString() : undefined;
+    if (url.protocol === "http:" || url.protocol === "https:") {
+      return url.toString();
+    }
   } catch {
-    return undefined;
+    // Continue to relative path resolution
   }
+
+  // 2. If relative path starting with '/'
+  if (href.startsWith("/")) {
+    const rawApiUrl = process.env.NEXT_PUBLIC_API_URL || "";
+    try {
+      if (rawApiUrl) {
+        const origin = new URL(rawApiUrl).origin;
+        return `${origin}${href}`;
+      }
+      return href;
+    } catch {
+      return href;
+    }
+  }
+
+  // 3. If relative path without leading slash (e.g., storage/... or seed/...)
+  if (href.startsWith("storage/") || href.startsWith("seed/")) {
+    const rawApiUrl = process.env.NEXT_PUBLIC_API_URL || "";
+    try {
+      if (rawApiUrl) {
+        const origin = new URL(rawApiUrl).origin;
+        return `${origin}/${href}`;
+      }
+      return `/${href}`;
+    } catch {
+      return `/${href}`;
+    }
+  }
+
+  return undefined;
 }
 
 /** Accepts safe internal routes, hash links, and HTTP(S) destination URLs. */

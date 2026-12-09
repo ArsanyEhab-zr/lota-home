@@ -19,7 +19,7 @@ import {
 } from "@/lib/siteContent";
 import { QuantitySelector } from "./QuantitySelector";
 import {
-  RiShoppingBag3Line,
+  RiShoppingCart2Line,
   RiFlashlightLine,
   RiShieldCheckLine,
   RiTruckLine,
@@ -36,9 +36,9 @@ interface ProductDetailsProps {
 function TrustItemIcon({ icon }: { icon?: string }) {
   switch (icon?.trim().toLowerCase()) {
     case "truck":
-      return <RiTruckLine className="w-5 h-5 text-[var(--accent-gold)] shrink-0" />;
+      return <RiTruckLine className="w-5 h-5 text-[var(--color-peach)] shrink-0" />;
     case "shield":
-      return <RiShieldCheckLine className="w-5 h-5 text-[var(--accent-gold)] shrink-0" />;
+      return <RiShieldCheckLine className="w-5 h-5 text-[var(--brand-secondary)] shrink-0" />;
     default:
       return null;
   }
@@ -52,6 +52,7 @@ export function ProductDetails({ product, selectedVariantId, onSelectVariant }: 
   const { addItem } = useCart();
   const { data: homeContent, isLoading: isTrustItemsLoading } = useHomeContent();
   const lastViewedProduct = useRef<string | null>(null);
+
   useEffect(() => {
     if (lastViewedProduct.current === product.id) return;
     lastViewedProduct.current = product.id;
@@ -63,6 +64,7 @@ export function ProductDetails({ product, selectedVariantId, onSelectVariant }: 
       contents: [{ id: product.id, quantity: 1, item_price: product.price }],
     });
   }, [product.id, product.price, product.currency]);
+
   const isRtl = locale === "ar";
 
   const [quantity, setQuantity] = useState(1);
@@ -83,6 +85,7 @@ export function ProductDetails({ product, selectedVariantId, onSelectVariant }: 
   const closure = contentText(isRtl ? product.closureAr : product.closure);
   const strap = contentText(isRtl ? product.strapAr : product.strap);
   const care = contentText(isRtl ? product.careAr : product.care);
+
   const dimensions = [
     {
       label: locale === "ar" ? "العرض" : "Width",
@@ -98,15 +101,18 @@ export function ProductDetails({ product, selectedVariantId, onSelectVariant }: 
     },
     { label: t("strap"), value: strap },
   ].filter((item): item is { label: string; value: string } => Boolean(item.value));
+
   const materialDetails = [
     { label: t("material"), value: material },
     { label: t("hardware"), value: hardware },
     { label: t("closure"), value: closure },
   ].filter((item): item is { label: string; value: string } => Boolean(item.value));
+
   const hasSpecifications = dimensions.length > 0;
   const hasMaterialDetails = materialDetails.length > 0;
   const hasCareInstructions = Boolean(care);
   const hasProductDetails = hasSpecifications || hasMaterialDetails || hasCareInstructions;
+
   const footer = contentObject<FooterContent>(homeContent?.data.footer);
   const trustItems = contentItems<FooterTrustItem>(footer?.trustItems).filter((item) =>
     Boolean(contentText(item.title) || contentText(item.description))
@@ -128,37 +134,44 @@ export function ProductDetails({ product, selectedVariantId, onSelectVariant }: 
     setOpenAccordion(openAccordion === key ? null : key);
   };
 
+  const hasDiscount = Boolean(product.compareAtPrice && product.compareAtPrice > product.price);
+  const discountPercent = hasDiscount
+    ? Math.round((((product.compareAtPrice ?? 0) - product.price) / (product.compareAtPrice ?? 1)) * 100)
+    : 0;
+
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-7">
       {/* Header Info */}
       <div>
-        <div className="flex items-center gap-3 mb-2">
+        <div className="flex items-center gap-2.5 mb-2.5 flex-wrap">
           {category ? (
-            <>
-              <span className="text-xs uppercase tracking-[0.2em] text-[var(--accent-gold)] font-semibold">
-                {category}
-              </span>
-              <span className="text-[var(--text-muted)]">•</span>
-            </>
+            <span className="inline-block text-xs font-semibold text-[var(--color-secondary)] bg-[var(--color-secondary-mint)]/70 px-3 py-1 rounded-full border border-[var(--color-secondary)]/20">
+              {category}
+            </span>
           ) : null}
-          <span className="text-xs text-emerald-300 font-medium flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 inline-block animate-pulse" />
+          <span className="text-xs font-medium text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 px-2.5 py-0.5 rounded-full flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block animate-pulse" />
             {canPurchase ? tc("inStock") : tc("outOfStock")}
           </span>
+          {hasDiscount && (
+            <span className="rounded-full bg-[var(--accent-coral)] text-white text-[11px] font-bold px-2.5 py-0.5 shadow-2xs">
+              {isRtl ? `وفر ${discountPercent}%` : `Save ${discountPercent}%`}
+            </span>
+          )}
         </div>
 
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-[var(--text-primary)] tracking-tight leading-tight mb-3">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-sans font-bold text-[var(--brand-primary)] tracking-tight leading-snug mb-3">
           {title}
         </h1>
 
         {/* Price */}
-        <div className="flex items-baseline gap-3">
-          <span className="font-serif text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
+        <div className="flex items-baseline gap-3 flex-wrap">
+          <span className="font-sans text-3xl sm:text-4xl font-extrabold text-[var(--brand-primary)]">
             {product.price.toLocaleString()} {product.currency}
           </span>
-          {product.compareAtPrice && product.compareAtPrice > product.price && (
-            <span className="text-base text-[var(--text-muted)] line-through">
-              {product.compareAtPrice.toLocaleString()} {product.currency}
+          {hasDiscount && (
+            <span className="text-base sm:text-lg text-[var(--text-muted)] line-through font-medium">
+              {product.compareAtPrice?.toLocaleString()} {product.currency}
             </span>
           )}
         </div>
@@ -171,28 +184,38 @@ export function ProductDetails({ product, selectedVariantId, onSelectVariant }: 
         </p>
       ) : null}
 
+      {/* Variants (Colors / Models) */}
       {showVariants && (
-        <div className="space-y-3 border-t border-[var(--accent-sand)] pt-4">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
-            {isRtl ? "اللون" : "color"}
+        <div className="space-y-3 rounded-2xl bg-[var(--bg-secondary)]/50 p-4 border border-[var(--border-subtle)]">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)]">
+            {isRtl ? "اختر الخيار / الموديل" : "Select Option / Model"}
           </h2>
-          <div className="flex flex-wrap gap-2" role="group" aria-label={isRtl ? "اللون" : "color"}>
+          <div className="flex flex-wrap gap-2" role="group" aria-label={isRtl ? "الموديلات" : "Options"}>
             {product.variants.map((variant) => {
               const label = variantLabel(variant, locale);
               const swatch = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(variant.colorHex || "")
-                ? variant.colorHex : null;
+                ? variant.colorHex
+                : null;
+              const isSelected = selectedVariant?.id === variant.id;
+
               return (
                 <button
                   key={variant.id}
                   type="button"
                   onClick={() => onSelectVariant(variant.id)}
-                  aria-pressed={selectedVariant?.id === variant.id}
-                  className={`inline-flex items-center gap-2 border px-3 py-2 text-sm transition-colors ${selectedVariant?.id === variant.id
-                      ? "border-[var(--accent-gold)] bg-[var(--bg-secondary)] text-[var(--text-primary)]"
-                      : "border-[var(--accent-sand)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]"
-                    } ${variant.inStock ? "" : "opacity-50"}`}
+                  aria-pressed={isSelected}
+                  className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                    isSelected
+                      ? "border-2 border-[var(--brand-primary)] bg-[var(--bg-card)] text-[var(--brand-primary)] shadow-xs"
+                      : "border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--brand-secondary)] hover:text-[var(--brand-primary)]"
+                  } ${variant.inStock ? "" : "opacity-50"}`}
                 >
-                  {swatch && <span className="h-4 w-4 shrink-0 rounded-full border border-[var(--accent-sand)]" style={{ backgroundColor: swatch }} />}
+                  {swatch && (
+                    <span
+                      className="h-3.5 w-3.5 shrink-0 rounded-full border border-black/10 shadow-2xs"
+                      style={{ backgroundColor: swatch }}
+                    />
+                  )}
                   <span>{label}</span>
                 </button>
               );
@@ -201,10 +224,10 @@ export function ProductDetails({ product, selectedVariantId, onSelectVariant }: 
         </div>
       )}
 
-      {/* Quantity & CTAs */}
-      <div className="space-y-4 pt-4 border-t border-[var(--accent-sand)]">
+      {/* Quantity & Action CTAs */}
+      <div className="space-y-4 pt-2">
         <div className="flex items-center gap-4">
-          <span className="text-xs uppercase tracking-wider font-semibold text-[var(--text-primary)]">
+          <span className="text-xs uppercase tracking-wider font-bold text-[var(--brand-primary)]">
             {tc("quantity")}:
           </span>
           <QuantitySelector
@@ -214,20 +237,20 @@ export function ProductDetails({ product, selectedVariantId, onSelectVariant }: 
           />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           <button
             onClick={handleAddToCart}
             disabled={!canPurchase}
-            className="flex items-center justify-center gap-2 py-4 bg-[var(--bg-dark)] text-[var(--text-light)] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[var(--accent-gold-dark)] active:scale-98 transition-all duration-300 shadow-md cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex items-center justify-center gap-2.5 py-4 px-6 rounded-2xl bg-[var(--brand-primary)] text-white text-xs uppercase tracking-widest font-bold hover:bg-[var(--brand-primary-dark)] active:scale-98 transition-all duration-200 shadow-md hover:shadow-lg cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
           >
-            <RiShoppingBag3Line className="w-4 h-4" />
+            <RiShoppingCart2Line className="w-4 h-4" />
             <span>{tc("addToCart")}</span>
           </button>
 
           <button
             onClick={handleBuyNow}
             disabled={!canPurchase}
-            className="flex items-center justify-center gap-2 py-4 bg-[var(--accent-gold-medium)] text-[var(--bg-primary)] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[var(--accent-gold-dark)] hover:text-[var(--text-light)] active:scale-98 transition-all duration-300 shadow-md cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex items-center justify-center gap-2.5 py-4 px-6 rounded-2xl bg-[var(--accent-coral)] text-white text-xs uppercase tracking-widest font-bold hover:bg-[var(--accent-coral-dark)] active:scale-98 transition-all duration-200 shadow-md hover:shadow-lg cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
           >
             <RiFlashlightLine className="w-4 h-4" />
             <span>{tc("buyNow")}</span>
@@ -235,16 +258,16 @@ export function ProductDetails({ product, selectedVariantId, onSelectVariant }: 
         </div>
       </div>
 
-      {/* Trust information is authored in the dashboard footer settings. */}
+      {/* Trust Items Banner */}
       {isTrustItemsLoading ? (
-        <div className="grid grid-cols-2 gap-4 border border-[var(--accent-sand)] bg-[var(--bg-secondary)] p-4" aria-busy="true">
-          <div className="h-8 animate-pulse bg-[var(--bg-elevated)]" />
-          <div className="h-8 animate-pulse bg-[var(--bg-elevated)]" />
+        <div className="grid grid-cols-2 gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4" aria-busy="true">
+          <div className="h-8 animate-pulse rounded-xl bg-[var(--bg-elevated)]" />
+          <div className="h-8 animate-pulse rounded-xl bg-[var(--bg-elevated)]" />
         </div>
       ) : trustItems.length > 0 ? (
         <div
           dir={trustDirection}
-          className="grid grid-cols-1 gap-4 border border-[var(--accent-sand)] bg-[var(--bg-secondary)] p-4 text-xs text-[var(--text-secondary)] sm:grid-cols-2"
+          className="grid grid-cols-1 gap-3.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4 text-xs font-medium text-[var(--text-secondary)] sm:grid-cols-2 shadow-2xs"
         >
           {trustItems.slice(0, 2).map((item, index) => {
             const itemTitle = contentText(item.title);
@@ -253,32 +276,32 @@ export function ProductDetails({ product, selectedVariantId, onSelectVariant }: 
             return (
               <div key={`${item.icon ?? "trust"}-${index}`} className="flex items-center gap-2.5">
                 <TrustItemIcon icon={item.icon} />
-                <span>{itemTitle ?? itemDesc}</span>
+                <span className="text-[var(--brand-primary)] font-semibold">{itemTitle ?? itemDesc}</span>
               </div>
             );
           })}
         </div>
       ) : null}
 
-      {/* Specifications & Accordions */}
+      {/* Specifications & Technical Details (Soft Cream / Off-White Block for comfortable reading) */}
       {hasProductDetails ? (
-        <div className="divide-y divide-[var(--accent-sand)] border-t border-b border-[var(--accent-sand)] text-sm">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/50 p-5 divide-y divide-[var(--border-subtle)] text-sm shadow-xs">
           {/* Accordion 1: Specs & Dimensions */}
           {hasSpecifications ? (
-            <div>
+            <div className="pb-3 first:pt-0">
               <button
                 onClick={() => toggleAccordion("specs")}
-                className="w-full py-4 flex items-center justify-between font-serif font-semibold text-[var(--text-primary)] hover:text-[var(--accent-gold)] transition-colors cursor-pointer"
+                className="w-full py-2.5 flex items-center justify-between font-sans font-bold text-[var(--brand-primary)] hover:text-[var(--brand-primary-light)] transition-colors cursor-pointer text-sm"
               >
-                <span>{t("dimensions")}</span>
+                <span>{t("specifications")}</span>
                 <motion.span
                   animate={{ rotate: openAccordion === "specs" ? 180 : 0 }}
                   transition={{ duration: 0.2 }}
                 >
                   {openAccordion === "specs" ? (
-                    <RiSubtractLine className="w-4 h-4 text-[var(--accent-gold)]" />
+                    <RiSubtractLine className="w-4 h-4 text-[var(--brand-primary)]" />
                   ) : (
-                    <RiAddLine className="w-4 h-4 text-[var(--accent-gold)]" />
+                    <RiAddLine className="w-4 h-4 text-[var(--brand-primary)]" />
                   )}
                 </motion.span>
               </button>
@@ -288,20 +311,19 @@ export function ProductDetails({ product, selectedVariantId, onSelectVariant }: 
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                    transition={{ duration: 0.25, ease: "easeInOut" }}
                     className="overflow-hidden"
                   >
-                    <div className="pb-4 space-y-2 text-xs text-[var(--text-secondary)]">
+                    <div className="pt-2 pb-1 space-y-2 text-xs text-[var(--text-secondary)]">
                       {dimensions.map(({ label, value }, index) => (
                         <div
                           key={label}
-                          className={`flex justify-between py-1 ${index < dimensions.length - 1
-                              ? "border-b border-[var(--accent-sand)]/40"
-                              : ""
-                            }`}
+                          className={`flex justify-between py-1.5 ${
+                            index < dimensions.length - 1 ? "border-b border-[var(--border-subtle)]/70" : ""
+                          }`}
                         >
-                          <span>{label}:</span>
-                          <span className="font-semibold text-[var(--text-primary)]">{value}</span>
+                          <span className="text-[var(--text-secondary)]">{label}:</span>
+                          <span className="font-bold text-[var(--brand-primary)]">{value}</span>
                         </div>
                       ))}
                     </div>
@@ -313,20 +335,20 @@ export function ProductDetails({ product, selectedVariantId, onSelectVariant }: 
 
           {/* Accordion 2: Materials & Hardware */}
           {hasMaterialDetails ? (
-            <div>
+            <div className="py-3">
               <button
                 onClick={() => toggleAccordion("materials")}
-                className="w-full py-4 flex items-center justify-between font-serif font-semibold text-[var(--text-primary)] hover:text-[var(--accent-gold)] transition-colors cursor-pointer"
+                className="w-full py-2.5 flex items-center justify-between font-sans font-bold text-[var(--brand-primary)] hover:text-[var(--brand-primary-light)] transition-colors cursor-pointer text-sm"
               >
-                <span>{t("material")} & {t("hardware")}</span>
+                <span>{t("material")}</span>
                 <motion.span
                   animate={{ rotate: openAccordion === "materials" ? 180 : 0 }}
                   transition={{ duration: 0.2 }}
                 >
                   {openAccordion === "materials" ? (
-                    <RiSubtractLine className="w-4 h-4 text-[var(--accent-gold)]" />
+                    <RiSubtractLine className="w-4 h-4 text-[var(--brand-primary)]" />
                   ) : (
-                    <RiAddLine className="w-4 h-4 text-[var(--accent-gold)]" />
+                    <RiAddLine className="w-4 h-4 text-[var(--brand-primary)]" />
                   )}
                 </motion.span>
               </button>
@@ -336,14 +358,15 @@ export function ProductDetails({ product, selectedVariantId, onSelectVariant }: 
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                    transition={{ duration: 0.25, ease: "easeInOut" }}
                     className="overflow-hidden"
                   >
-                    <div className="pb-4 space-y-2 text-xs text-[var(--text-secondary)]">
+                    <div className="pt-2 pb-1 space-y-2 text-xs text-[var(--text-secondary)]">
                       {materialDetails.map(({ label, value }) => (
-                        <p key={label}>
-                          <strong className="text-[var(--text-primary)]">{label}:</strong> {value}
-                        </p>
+                        <div key={label} className="flex justify-between py-1 border-b border-[var(--border-subtle)]/70 last:border-0">
+                          <span>{label}:</span>
+                          <span className="font-bold text-[var(--brand-primary)]">{value}</span>
+                        </div>
                       ))}
                     </div>
                   </motion.div>
@@ -352,12 +375,12 @@ export function ProductDetails({ product, selectedVariantId, onSelectVariant }: 
             </div>
           ) : null}
 
-          {/* Accordion 3: Care Instructions */}
+          {/* Accordion 3: Care & Usage Instructions */}
           {hasCareInstructions ? (
-            <div>
+            <div className="pt-3">
               <button
                 onClick={() => toggleAccordion("care")}
-                className="w-full py-4 flex items-center justify-between font-serif font-semibold text-[var(--text-primary)] hover:text-[var(--accent-gold)] transition-colors cursor-pointer"
+                className="w-full py-2.5 flex items-center justify-between font-sans font-bold text-[var(--brand-primary)] hover:text-[var(--brand-primary-light)] transition-colors cursor-pointer text-sm"
               >
                 <span>{t("care")}</span>
                 <motion.span
@@ -365,9 +388,9 @@ export function ProductDetails({ product, selectedVariantId, onSelectVariant }: 
                   transition={{ duration: 0.2 }}
                 >
                   {openAccordion === "care" ? (
-                    <RiSubtractLine className="w-4 h-4 text-[var(--accent-gold)]" />
+                    <RiSubtractLine className="w-4 h-4 text-[var(--brand-primary)]" />
                   ) : (
-                    <RiAddLine className="w-4 h-4 text-[var(--accent-gold)]" />
+                    <RiAddLine className="w-4 h-4 text-[var(--brand-primary)]" />
                   )}
                 </motion.span>
               </button>
@@ -377,10 +400,10 @@ export function ProductDetails({ product, selectedVariantId, onSelectVariant }: 
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                    transition={{ duration: 0.25, ease: "easeInOut" }}
                     className="overflow-hidden"
                   >
-                    <div className="pb-4 text-xs text-[var(--text-secondary)] leading-relaxed">
+                    <div className="pt-2 text-xs text-[var(--text-secondary)] leading-relaxed">
                       <p>{care}</p>
                     </div>
                   </motion.div>

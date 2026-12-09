@@ -61,7 +61,6 @@ class PageSeoResource extends Resource
                         'about' => AdminText::get('من نحن', 'About'),
                         'contact' => AdminText::get('تواصل', 'Contact'),
                         'products' => AdminText::get('المنتجات', 'Products'),
-                        'collections' => AdminText::get('المجموعات', 'Collections'),
                         'checkout' => AdminText::get('إتمام الشراء', 'Checkout'),
                         'privacy-policy' => AdminText::get('سياسة الخصوصية', 'Privacy Policy'),
                         'delivery-shipping-policy' => AdminText::get('سياسة الشحن والتوصيل', 'Delivery & Shipping Policy'),

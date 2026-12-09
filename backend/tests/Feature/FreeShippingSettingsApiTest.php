@@ -116,8 +116,8 @@ class FreeShippingSettingsApiTest extends TestCase
     private function createSettings(array $attributes = []): SiteSetting
     {
         return SiteSetting::query()->create([
-            'brand_name_ar' => 'Gazelle Arabic',
-            'brand_name_en' => 'Gazelle',
+            'brand_name_ar' => 'لؤطة هوم',
+            'brand_name_en' => 'Lota Home',
             'free_shipping_threshold' => 3000,
             'delivery_fee' => 100,
             'payment_methods' => [[

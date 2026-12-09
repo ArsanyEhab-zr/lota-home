@@ -7,7 +7,16 @@ import { useCart } from "@/context/CartContext";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { variantLabel } from "@/lib/variantLabel";
-import { RiCloseLine, RiDeleteBin6Line, RiShoppingBag3Line, RiTruckLine, RiArrowRightLine, RiArrowLeftLine } from "react-icons/ri";
+import { getSafeHttpUrl } from "@/lib/siteContent";
+import {
+  RiCloseLine,
+  RiDeleteBin6Line,
+  RiShoppingCart2Line,
+  RiTruckLine,
+  RiArrowRightLine,
+  RiArrowLeftLine,
+  RiLockLine,
+} from "react-icons/ri";
 
 export function CartDrawer() {
   const {
@@ -61,9 +70,9 @@ export function CartDrawer() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
             onClick={closeDrawer}
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
           />
 
           {/* Slide-out Drawer */}
@@ -74,46 +83,48 @@ export function CartDrawer() {
             transition={{ type: "spring", damping: 28, stiffness: 280 }}
             className={`relative ${
               isRtl ? "mr-auto" : "ml-auto"
-            } w-full max-w-md bg-[var(--bg-primary)] shadow-2xl flex flex-col h-full z-10 border-l border-[var(--accent-sand)]`}
+            } w-full max-w-md bg-[var(--bg-primary)] shadow-2xl flex flex-col h-full z-10 border-l border-[var(--border-subtle)]`}
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-5 border-b border-[var(--accent-sand)] bg-[var(--bg-primary)]">
-              <div className="flex items-center gap-3">
-                <RiShoppingBag3Line className="w-5 h-5 text-[var(--accent-gold)]" />
-                <h3 className="text-lg font-serif text-[var(--text-primary)] tracking-wide">
+            <div className="flex items-center justify-between px-6 py-4.5 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]/50">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-primary-subtle)] text-[var(--brand-primary)]">
+                  <RiShoppingCart2Line className="w-4 h-4" />
+                </div>
+                <h3 className="text-base font-bold text-[var(--brand-primary)] font-sans">
                   {t("drawerTitle")} ({items.reduce((acc, i) => acc + i.quantity, 0)})
                 </h3>
               </div>
               <button
                 onClick={closeDrawer}
-                className="p-2 text-[var(--text-primary)] hover:text-[var(--accent-gold)] hover:bg-[var(--bg-secondary)] transition-colors rounded-full cursor-pointer"
+                className="p-1.5 text-[var(--text-secondary)] hover:text-[var(--brand-primary)] hover:bg-[var(--color-secondary-mint)]/40 transition-colors rounded-full cursor-pointer"
                 aria-label="Close cart"
               >
-                <RiCloseLine className="w-6 h-6" />
+                <RiCloseLine className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Shipping values come only from the CMS settings endpoint. */}
+            {/* Free shipping progress bar */}
             {isPricingLoading ? (
-              <div className="space-y-2 border-b border-[var(--accent-sand)] bg-[var(--bg-secondary)] px-6 py-3.5" aria-busy="true">
-                <div className="h-3 w-3/4 animate-pulse bg-[var(--bg-elevated)]" />
-                <div className="h-1.5 w-full animate-pulse bg-[var(--bg-elevated)]" />
+              <div className="space-y-2 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-6 py-3.5" aria-busy="true">
+                <div className="h-3 w-3/4 animate-pulse rounded-full bg-[var(--bg-elevated)]" />
+                <div className="h-1.5 w-full animate-pulse rounded-full bg-[var(--bg-elevated)]" />
               </div>
             ) : hasShippingProgress && remainingForFreeShipping !== undefined ? (
-              <div className="px-6 py-3.5 bg-[var(--bg-secondary)] border-b border-[var(--accent-sand)]">
-                <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)] mb-2">
-                  <RiTruckLine className="w-4 h-4 text-[var(--accent-gold)] shrink-0" />
+              <div className="px-6 py-3 bg-[var(--color-secondary-mint-subtle)] border-b border-[var(--border-subtle)]">
+                <div className="flex items-center gap-2 text-xs text-[var(--brand-primary)] mb-1.5 font-medium">
+                  <RiTruckLine className="w-4 h-4 text-[var(--color-peach)] shrink-0" />
                   {remainingForFreeShipping === 0 ? (
-                    <span className="font-medium text-[var(--text-primary)]">{t("freeShippingUnlocked")}</span>
+                    <span className="font-bold text-emerald-700">{t("freeShippingUnlocked")}</span>
                   ) : (
                     <span>
                       {t("freeShippingThreshold", { amount: remainingForFreeShipping.toLocaleString() })}
                     </span>
                   )}
                 </div>
-                <div className="w-full h-1.5 bg-[var(--bg-elevated)] rounded-full overflow-hidden">
+                <div className="w-full h-1.5 bg-[var(--bg-card)] rounded-full overflow-hidden border border-[var(--border-subtle)]">
                   <div
-                    className="h-full bg-[var(--accent-gold-medium)] transition-all duration-500 ease-out"
+                    className="h-full bg-gradient-to-r from-[var(--color-peach)] to-[var(--accent-coral)] transition-all duration-500 ease-out"
                     style={{ width: `${freeShippingProgress}%` }}
                   />
                 </div>
@@ -121,19 +132,19 @@ export function CartDrawer() {
             ) : null}
 
             {/* Cart Items List */}
-            <div className="flex-1 overflow-y-auto px-6 py-4 divide-y divide-[var(--accent-sand)]">
+            <div className="flex-1 overflow-y-auto px-6 py-3 divide-y divide-[var(--border-subtle)]">
               {items.length === 0 ? (
-                <div className="flex flex-col items-center justify-center h-full text-center py-12">
-                  <div className="w-16 h-16 rounded-full bg-[var(--bg-secondary)] flex items-center justify-center mb-4 text-[var(--accent-gold)]">
-                    <RiShoppingBag3Line className="w-8 h-8" />
+                <div className="flex flex-col items-center justify-center h-full text-center py-12 space-y-3">
+                  <div className="w-16 h-16 rounded-2xl bg-[var(--color-secondary-mint)] flex items-center justify-center mb-1 text-[var(--brand-primary)]">
+                    <RiShoppingCart2Line className="w-8 h-8" />
                   </div>
-                  <h4 className="text-lg font-serif text-[var(--text-primary)] mb-2">{t("emptyTitle")}</h4>
-                  <p className="text-sm text-[var(--text-secondary)] max-w-xs mb-6 leading-relaxed">
+                  <h4 className="text-base font-bold text-[var(--brand-primary)] font-sans">{t("emptyTitle")}</h4>
+                  <p className="text-xs text-[var(--text-secondary)] max-w-xs leading-relaxed">
                     {t("emptySubtitle")}
                   </p>
                   <button
                     onClick={closeDrawer}
-                    className="px-6 py-3 bg-[var(--bg-dark)] text-[var(--text-light)] text-xs uppercase tracking-widest font-medium hover:bg-[var(--accent-gold-dark)] transition-colors cursor-pointer"
+                    className="mt-2 px-6 py-2.5 rounded-xl bg-[var(--brand-primary)] text-white text-xs font-bold hover:bg-[var(--brand-primary-dark)] transition-all cursor-pointer shadow-xs active:scale-95"
                   >
                     {t("startShopping")}
                   </button>
@@ -142,11 +153,11 @@ export function CartDrawer() {
                 items.map((item) => {
                   const productTitle = isRtl ? item.product.titleAr : item.product.title;
                   return (
-                    <div key={`${item.productId}-${item.selectedVariant.id}`} className="py-4 flex gap-4">
-                      {/* Product Image */}
-                      <div className="relative w-20 h-24 shrink-0 bg-[var(--bg-secondary)] overflow-hidden border border-[var(--accent-sand)]">
+                    <div key={`${item.productId}-${item.selectedVariant.id}`} className="py-4 flex gap-3.5 items-center">
+                      {/* Mini Thumbnail Image (Aspect Square for Homeware) */}
+                      <div className="relative w-18 h-18 sm:w-20 sm:h-20 aspect-square shrink-0 bg-[var(--bg-secondary)] rounded-xl overflow-hidden border border-[var(--border-subtle)] shadow-2xs">
                         <Image
-                          src={item.product.featuredImage || item.selectedVariant.image || ""}
+                          src={getSafeHttpUrl(item.product.featuredImage || item.selectedVariant.image) || "/logo.png"}
                           alt={productTitle}
                           fill
                           className="object-cover object-center"
@@ -155,34 +166,34 @@ export function CartDrawer() {
                       </div>
 
                       {/* Info & Quantity */}
-                      <div className="flex-1 flex flex-col justify-between">
+                      <div className="flex-1 min-w-0 flex flex-col justify-between">
                         <div>
                           <div className="flex justify-between items-start gap-2">
-                            <h4 className="text-sm font-serif font-medium text-[var(--text-primary)] line-clamp-1">
+                            <h4 className="text-xs sm:text-sm font-bold text-[var(--brand-primary)] line-clamp-1 font-sans">
                               {productTitle}
                             </h4>
-                            {variantLabel(item.selectedVariant, locale) && (
-                              <p className="mt-1 text-xs text-[var(--text-secondary)]">
-                                {variantLabel(item.selectedVariant, locale)}
-                              </p>
-                            )}
                             <button
                               onClick={() => removeItem(item.productId, item.selectedVariant.id)}
-                              className="text-[var(--text-muted)] hover:text-red-300 transition-colors p-1"
+                              className="text-[var(--text-muted)] hover:text-red-500 transition-colors p-1 cursor-pointer"
                               title={tc("delete")}
                               aria-label="Remove item"
                             >
                               <RiDeleteBin6Line className="w-4 h-4" />
                             </button>
                           </div>
-                          <p className="text-xs font-semibold text-[var(--text-primary)] mt-1.5">
+                          {variantLabel(item.selectedVariant, locale) && (
+                            <p className="text-[11px] font-medium text-[var(--text-secondary)] mt-0.5">
+                              {variantLabel(item.selectedVariant, locale)}
+                            </p>
+                          )}
+                          <p className="text-xs font-bold text-[var(--brand-primary)] mt-1">
                             {item.unitPrice.toLocaleString()} {item.product.currency}
                           </p>
                         </div>
 
-                        {/* Quantity Controls */}
-                        <div className="flex items-center justify-between mt-2 pt-2 border-t border-[var(--accent-sand)]/60">
-                          <div className="flex items-center border border-[var(--border-strong)]/20 bg-[var(--bg-card)]">
+                        {/* Quantity Controls & Item Total */}
+                        <div className="flex items-center justify-between mt-2 pt-2 border-t border-[var(--border-subtle)]/70">
+                          <div className="flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-0.5 shadow-2xs">
                             <button
                               onClick={() =>
                                 updateQuantity(
@@ -191,12 +202,12 @@ export function CartDrawer() {
                                   item.quantity - 1
                                 )
                               }
-                              className="w-7 h-7 flex items-center justify-center text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] transition-colors cursor-pointer text-sm font-medium"
+                              className="w-6 h-6 rounded-md flex items-center justify-center text-[var(--brand-primary)] hover:bg-[var(--color-secondary-mint)] transition-colors cursor-pointer text-xs font-bold"
                               aria-label="Decrease quantity"
                             >
                               -
                             </button>
-                            <span className="w-8 text-center text-xs font-medium text-[var(--text-primary)]">
+                            <span className="w-7 text-center text-xs font-bold text-[var(--brand-primary)] font-sans">
                               {item.quantity}
                             </span>
                             <button
@@ -207,13 +218,14 @@ export function CartDrawer() {
                                   item.quantity + 1
                                 )
                               }
-                              className="w-7 h-7 flex items-center justify-center text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] transition-colors cursor-pointer text-sm font-medium"
+                              className="w-6 h-6 rounded-md flex items-center justify-center text-[var(--brand-primary)] hover:bg-[var(--color-secondary-mint)] transition-colors cursor-pointer text-xs font-bold"
                               aria-label="Increase quantity"
                             >
                               +
                             </button>
                           </div>
-                          <span className="text-xs font-serif font-bold text-[var(--accent-gold)]">
+
+                          <span className="text-xs font-bold text-[var(--brand-primary)] font-sans">
                             {item.totalPrice.toLocaleString()} {item.product.currency}
                           </span>
                         </div>
@@ -226,12 +238,12 @@ export function CartDrawer() {
 
             {/* Footer Summary & Checkout CTA */}
             {items.length > 0 && (
-              <div className="px-6 py-5 bg-[var(--bg-card)] border-t border-[var(--accent-sand)] space-y-4">
+              <div className="px-6 py-4.5 bg-[var(--bg-card)] border-t border-[var(--border-subtle)] space-y-3.5 shadow-lg">
                 <div className="flex justify-between items-center text-sm">
-                  <span className="text-[var(--text-secondary)]">{t("subtotal")}</span>
-                  <span className="font-serif font-bold text-lg text-[var(--text-primary)]">
+                  <span className="text-xs font-medium text-[var(--text-secondary)]">{t("subtotal")}</span>
+                  <span className="font-sans font-bold text-lg text-[var(--brand-primary)]">
                     {isPricingLoading ? (
-                      <span className="inline-block h-5 w-24 animate-pulse bg-[var(--bg-elevated)]" aria-busy="true" />
+                      <span className="inline-block h-5 w-24 animate-pulse rounded-md bg-[var(--bg-elevated)]" aria-busy="true" />
                     ) : currency ? (
                       `${subtotal.toLocaleString()} ${currency}`
                     ) : (
@@ -245,15 +257,16 @@ export function CartDrawer() {
                     <Link
                       href="/checkout"
                       onClick={closeDrawer}
-                      className="w-full flex items-center justify-center gap-2 py-3.5 bg-[var(--bg-dark)] text-[var(--text-light)] text-xs uppercase tracking-widest font-medium hover:bg-[var(--accent-gold-dark)] transition-all duration-300"
+                      className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-[var(--brand-primary)] text-white text-xs uppercase tracking-wider font-bold hover:bg-[var(--brand-primary-dark)] active:scale-98 transition-all duration-200 shadow-md hover:shadow-lg cursor-pointer"
                     >
+                      <RiLockLine className="w-4 h-4 text-[var(--color-peach)]" />
                       <span>{t("proceedToCheckout")}</span>
                       <ArrowIcon className="w-4 h-4" />
                     </Link>
                   ) : (
                     <span
                       aria-disabled="true"
-                      className="flex w-full cursor-not-allowed items-center justify-center gap-2 bg-[var(--bg-dark)] py-3.5 text-xs font-medium uppercase tracking-widest text-[var(--text-light)] opacity-50"
+                      className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] py-3.5 text-xs font-bold uppercase tracking-wider text-white opacity-50"
                     >
                       {t("proceedToCheckout")}
                     </span>
@@ -261,7 +274,7 @@ export function CartDrawer() {
                   <Link
                     href="/cart"
                     onClick={closeDrawer}
-                    className="w-full flex items-center justify-center py-2.5 bg-[var(--bg-secondary)] text-[var(--text-primary)] text-xs uppercase tracking-widest font-medium hover:bg-[var(--bg-elevated)] transition-colors"
+                    className="w-full flex items-center justify-center py-2.5 rounded-xl bg-[var(--color-secondary-mint)]/60 text-[var(--brand-primary)] text-xs font-bold hover:bg-[var(--color-secondary-mint)] transition-colors"
                   >
                     {tc("viewDetails")} ({t("title")})
                   </Link>

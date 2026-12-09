@@ -35,7 +35,7 @@ export function HomeProductsSection() {
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <div
                 key={i}
-                className="aspect-4/5 bg-[var(--bg-secondary)] animate-pulse border border-[var(--accent-sand)]"
+                className="aspect-square bg-[var(--bg-secondary)] rounded-2xl animate-pulse border border-[var(--border-subtle)]"
               />
             ))}
           </div>
@@ -56,7 +56,7 @@ export function HomeProductsSection() {
         <FadeIn delay={0.3} className="mt-14 text-center">
           <Link
             href="/products"
-            className="inline-flex items-center justify-center gap-2 px-10 py-4 bg-[var(--bg-dark)] text-[var(--text-light)] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[var(--accent-gold-dark)] transition-all duration-300 shadow-md hover:shadow-xl hover:scale-102"
+            className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[var(--brand-primary)] text-white text-xs font-bold hover:bg-[var(--brand-primary-dark)] transition-all duration-300 shadow-md hover:shadow-xl hover:scale-102 cursor-pointer"
           >
             <span>{tc("viewAllProducts")}</span>
             <ArrowIcon className="w-4 h-4" />

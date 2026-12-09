@@ -5,8 +5,8 @@ import { Order } from "@/types";
  * "My Orders" page without providing a phone number or verification code.
  * The server remains the source of truth when an order is opened by number.
  */
-const ORDER_STORAGE_KEY = "gazelle_luxury_orders_v1";
-export const BROWSER_ORDERS_UPDATED_EVENT = "gazelle-browser-orders-updated";
+const ORDER_STORAGE_KEY = "locta_orders_v1";
+export const BROWSER_ORDERS_UPDATED_EVENT = "lota-browser-orders-updated";
 const MAX_STORED_ORDERS = 50;
 
 function canUseStorage() {

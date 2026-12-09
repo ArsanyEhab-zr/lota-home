@@ -52,7 +52,7 @@ class MetaEventsApiTest extends TestCase
 
         $this->withHeaders([
             'Origin' => 'http://localhost:3000',
-            'User-Agent' => 'GazelleBrowser',
+            'User-Agent' => 'LotaHomeBrowser',
         ])->postJson('/api/meta/events', $this->event())
             ->assertOk()
             ->assertJsonPath('events_received', 1)
@@ -68,7 +68,7 @@ class MetaEventsApiTest extends TestCase
                 && ($event['event_id'] ?? null) === 'event-123'
                 && ($event['event_source_url'] ?? null) === 'http://localhost:3000/en/products/bag'
                 && ($event['action_source'] ?? null) === 'website'
-                && ($event['user_data']['client_user_agent'] ?? null) === 'GazelleBrowser'
+                && ($event['user_data']['client_user_agent'] ?? null) === 'LotaHomeBrowser'
                 && ($event['user_data']['fbp'] ?? null) === 'fb.1.123.456'
                 && ($event['user_data']['fbc'] ?? null) === 'fb.1.123.click'
                 && ($event['custom_data']['currency'] ?? null) === 'EGP';

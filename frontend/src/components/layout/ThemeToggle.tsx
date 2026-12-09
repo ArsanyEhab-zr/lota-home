@@ -6,8 +6,8 @@ import { RiMoonLine, RiSunLine } from "react-icons/ri";
 
 type Theme = "dark" | "light";
 
-const THEME_STORAGE_KEY = "gazelle-theme";
-const THEME_CHANGE_EVENT = "gazelle-theme-change";
+const THEME_STORAGE_KEY = "lota-theme";
+const THEME_CHANGE_EVENT = "lota-theme-change";
 
 function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
@@ -45,7 +45,7 @@ function subscribeToTheme(onStoreChange: () => void) {
 }
 
 function getServerTheme(): Theme {
-  return "dark";
+  return "light";
 }
 
 export function ThemeToggle() {
@@ -62,7 +62,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      className="grid h-10 w-10 shrink-0 place-items-center border border-[var(--border-strong)]/40 bg-[var(--bg-card)] text-[var(--text-primary)] transition-all duration-200 hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-gold)]"
+      className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] transition-all duration-200 hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] hover:bg-[var(--color-secondary-mint)]/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)] cursor-pointer"
       aria-label={label}
       aria-pressed={!isDark}
       title={label}

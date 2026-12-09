@@ -1,5 +1,4 @@
 import React from "react";
-import Script from "next/script";
 import { notFound } from "next/navigation";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { NextIntlClientProvider } from "next-intl";
@@ -12,19 +11,26 @@ import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { MetaPageView } from "@/components/analytics/MetaPageView";
+import { ThemeScript } from "@/components/layout/ThemeScript";
 import { Cormorant_Garamond, Plus_Jakarta_Sans, Cairo } from "next/font/google";
 import "../globals.css";
 
-const themeScript = `
-  (function () {
-    try {
-      var storedTheme = localStorage.getItem("gazelle-theme");
-      var theme = storedTheme === "light" ? "light" : "dark";
-      document.documentElement.dataset.theme = theme;
-      document.documentElement.style.colorScheme = theme;
-    } catch (error) {}
-  })();
-`;
+export const metadata = {
+  title: {
+    template: "%s | لؤطة هوم",
+    default: "لؤطة هوم - أدوات وأجهزة منزلية عصرية | Lota Home",
+  },
+  description: "متجر لؤطة هوم للأجهزة والأدوات المنزلية وتجهيزات الضيافة والديكور العصري",
+  manifest: "/manifest.json",
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/icon.png", type: "image/png", sizes: "32x32" },
+    ],
+    apple: "/apple-touch-icon.png",
+    shortcut: "/favicon.ico",
+  },
+};
 
 const serifFont = Cormorant_Garamond({
   subsets: ["latin"],
@@ -72,21 +78,15 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir={isRtl ? "rtl" : "ltr"}
-      data-theme="dark"
+      data-theme="light"
       suppressHydrationWarning
       className={`${serifFont.variable} ${sansFont.variable} ${cairoFont.variable} min-h-screen antialiased`}
       style={{
-        fontFamily: isRtl
-          ? "var(--font-arabic), var(--font-sans), sans-serif"
-          : "var(--font-sans), sans-serif",
+        fontFamily: "var(--font-arabic), var(--font-sans), sans-serif",
       }}
     >
-      <body className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)] selection:bg-[var(--bg-dark)] selection:text-[var(--text-light)]">
-        <Script
-          id="theme-script"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: themeScript }}
-        />
+      <body className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)] selection:bg-[var(--accent-peach)] selection:text-white transition-colors duration-300 ease-in-out">
+        <ThemeScript />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <QueryProvider>
             <GuestProvider>

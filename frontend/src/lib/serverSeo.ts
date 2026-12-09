@@ -18,10 +18,13 @@ export async function getPageMetadata(
   page: string,
   locale: string
 ): Promise<Metadata> {
-  const apiBaseUrl = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api").replace(
+  const apiBaseUrl = (process.env.NEXT_PUBLIC_API_URL ?? "").replace(
     /\/+$/,
     ""
   );
+  if (!apiBaseUrl) {
+    return {};
+  }
   const requestLocale = locale === "en" ? "en" : "ar";
 
   try {
@@ -29,7 +32,7 @@ export async function getPageMetadata(
       `${apiBaseUrl}/seo/${encodeURIComponent(page)}?locale=${requestLocale}`,
       {
         headers: { Accept: "application/json" },
-        next: { revalidate: 60 },
+        cache: "no-store",
       }
     );
 

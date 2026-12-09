@@ -54,8 +54,8 @@ function createApiQueryClient(localeStore: LocaleStore) {
     mutationCache: new MutationCache({ onError: showConnectionError }),
     defaultOptions: {
       queries: {
-        staleTime: 60 * 1000,
-        refetchOnWindowFocus: false,
+        staleTime: 0,
+        refetchOnWindowFocus: "always",
         retry: 1,
       },
     },

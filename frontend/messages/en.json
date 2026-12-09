@@ -1,9 +1,9 @@
 {
   "brand": {
-    "name": "Gazelle",
-    "nameAr": "غزال",
-    "tagline": "Modern Luxury & Timeless Products",
-    "description": "A high-end luxury brand uniting master artisanal craftsmanship with refined modern minimalism to express effortless sophistication and poise."
+    "name": "Lota Home",
+    "nameAr": "لؤطة هوم",
+    "tagline": "Lota Home - Homeware & Appliances | For your home, gifts, and lifestyle",
+    "description": "Lota Home - Your premier destination for modern homeware, quality electrical appliances, decor, and thoughtful gifts."
   },
   "common": {
     "currency": "EGP",
@@ -16,7 +16,6 @@
     "viewProduct": "Explore Bag",
     "viewAll": "View All",
     "viewAllProducts": "View All Products",
-    "viewAllCollections": "Explore Collections",
     "checkout": "Checkout",
     "continueShopping": "Continue Shopping",
     "backToHome": "Back to Home",
@@ -44,16 +43,15 @@
     "inStock": "In Stock",
     "outOfStock": "Temporarily Out of Stock",
     "madeBy": "Made By",
-    "rights": "All Rights Reserved to Gazelle"
+    "rights": "All Rights Reserved to Lota Home"
   },
   "nav": {
     "home": "Home",
-    "collections": "Collections",
     "products": "Products",
-    "about": "About Gazelle",
-    "contact": "Contact",
-    "orders": "Orders",
-    "cart": "Shopping Bag",
+    "about": "About Lota Home",
+    "contact": "Contact Us",
+    "orders": "My Orders",
+    "cart": "Shopping Cart",
     "language": "Language",
     "menu": "Menu"
   },
@@ -62,41 +60,34 @@
     "switchToDark": "Switch to dark mode"
   },
   "hero": {
-    "tag": "New Season 2026 Collection",
-    "title": "Timeless Elegance, Redefined",
-    "subtitle": "Sculptural luxury products crafted with immaculate artisanal skill and the finest full-grain leathers for the discerning modern woman.",
-    "primaryCta": "Shop The Collection",
+    "tag": "Premium Homeware & Appliances",
+    "title": "Everything Your Home Deserves",
+    "subtitle": "Discover Lota Home's curated kitchen appliances, tableware, and modern decor crafted for cozy living.",
+    "primaryCta": "Shop Products",
     "secondaryCta": "Discover Our Story",
-    "badge1": "Hand-Selected Full-Grain Leather",
-    "badge2": "Sculptural Precision Silhouettes",
-    "badge3": "Bespoke Luxury Gift Box"
+    "badge1": "Certified Quality & Warranty",
+    "badge2": "Best Value For Home",
+    "badge3": "Fast Nationwide Delivery"
   },
   "about": {
-    "sectionTag": "Heritage & Philosophy",
-    "title": "Where Poise Meets Master Leathercraft",
-    "p1": "Gazelle was born from an unyielding passion to create products that stand as sculptural works of art. Inspired by the gazelle — a universal emblem of grace, speed, and refined natural beauty.",
-    "p2": "Every creation undergoes exhaustive prototyping, curated selection of supple full-grain Italian leathers, and custom-engineered hand-polished hardware to provide a lifelong companion for every milestone.",
+    "sectionTag": "Our Story & Philosophy",
+    "title": "For Your Home | For Your Gift | For Your Style",
+    "p1": "Lota Home was born from an unyielding passion to provide dependable, practical, and aesthetically pleasing homeware and appliances for every modern household.",
+    "p2": "We curate high-performance kitchen appliances, premium cookware, and exquisite tableware designed to bring comfort, warmth, and enduring quality to your living spaces.",
     "mission": {
       "title": "Our Mission",
-      "desc": "To empower the modern woman through quintessential luxury products distinguished by understated glamour, supreme quality, and uncompromising durability."
+      "desc": "To offer dependable, modern homeware solutions that elevate daily living at accessible prices."
     },
     "vision": {
       "title": "Our Vision",
-      "desc": "To stand as the Middle East's preeminent luxury leather house, setting the benchmark for timeless fashion and conscious artisanal mastery."
+      "desc": "To stand as Egypt's trusted premier homeware and appliances destination."
     }
   },
-  "collections": {
-    "sectionTag": "Curated Anthologies",
-    "sectionTitle": "Collections Tailored to Every Mood",
-    "viewCollection": "View Collection",
-    "exploreProducts": "Explore Collection",
-    "itemsCount": "{count} products"
-  },
   "products": {
-    "sectionTag": "Haute Leathercraft",
-    "sectionTitle": "Curated Product Collection",
-    "pageTitle": "Luxury Products",
-    "pageSubtitle": "Discover statement totes, sculpted crossbody bags, and evening clutches designed for timeless allure.",
+    "sectionTag": "Lota Home Products",
+    "sectionTitle": "Curated Homeware & Appliances",
+    "pageTitle": "Homeware & Appliances",
+    "pageSubtitle": "Discover modern kitchen essentials, quality electronics, cozy decor, and thoughtful home accents.",
     "filterCategory": "Category",
     "filterColor": "Color",
     "filterPrice": "Price",
@@ -108,23 +99,23 @@
     "allCategories": "All Categories",
     "selectedColor": "Selected Color",
     "dimensions": "Dimensions & Sizing",
-    "material": "Material & Leather",
-    "hardware": "Hardware",
-    "closure": "Closure",
-    "strap": "Shoulder Strap",
-    "care": "Leather Care Guide",
+    "material": "Material & Build Quality",
+    "hardware": "Accessories Included",
+    "closure": "Operation Type",
+    "strap": "Warranty & Specs",
+    "care": "Usage & Care Instructions",
     "specifications": "Product Specifications",
-    "shippingInfo": "Shipping & Complimentary Returns",
-    "shippingDetails": "Delivered within 2-4 business days across Cairo & Giza, and 3-5 days across all governorates. Complimentary luxury packaging included.",
-    "relatedTitle": "You May Also Admire",
-    "noProductsFound": "No products match your current filter selection.",
+    "shippingInfo": "Shipping & Easy Returns",
+    "shippingDetails": "Delivered within 2-4 business days across Cairo & Giza, and 3-5 days across all governorates. Inspection upon delivery guaranteed.",
+    "relatedTitle": "You May Also Like",
+    "noProductsFound": "No homeware products match your current filter selection.",
     "clearFilters": "Reset Filters"
   },
   "cart": {
     "title": "Shopping Bag",
     "drawerTitle": "Your Bag",
     "emptyTitle": "Your Shopping Bag is Empty",
-    "emptySubtitle": "Explore Gazelle's luxury product collection and find your next signature piece.",
+    "emptySubtitle": "Explore Lota Home's products to find the perfect additions for your home.",
     "startShopping": "Start Shopping",
     "itemCount": "{count} items",
     "remove": "Remove",
@@ -209,7 +200,7 @@
     "subtitle": "View orders saved in this browser and track current shipments instantly",
     "lookupTitle": "Find an order by reference",
     "lookupSubtitle": "Enter the order number from your confirmation to view it on any browser.",
-    "lookupPlaceholder": "e.g. GZL-ABC1234",
+    "lookupPlaceholder": "e.g. LTA-ABC1234",
     "lookupButton": "View order",
     "lookingUp": "Finding order...",
     "orderNumberRequired": "Please enter your order number.",
@@ -248,7 +239,7 @@
     "itemsOrdered": "Items Ordered"
   },
   "orderSuccess": {
-    "title": "Thank You for Choosing Gazelle",
+    "title": "Thank You for Choosing Lota Home",
     "subtitle": "Your order has been successfully placed and is being prepared with supreme care.",
     "orderIdLabel": "Your Order Reference",
     "emailConfirmNotice": "Confirmation and tracking updates have been sent via SMS & Email.",
@@ -256,9 +247,9 @@
     "continueShoppingCta": "Continue Exploring Store"
   },
   "contact": {
-    "sectionTag": "Concierge Service",
-    "title": "Contact Gazelle Concierge",
-    "subtitle": "Our client advisors are at your service for styling inquiries, orders, and bespoke requests.",
+    "sectionTag": "Customer Service",
+    "title": "Contact Lota Home Customer Care",
+    "subtitle": "Our customer care team is at your service for product inquiries, orders, and home recommendations.",
     "formTitle": "Send Us a Message",
     "name": "Full Name",
     "email": "Email Address",
@@ -277,12 +268,11 @@
     "whatsappDirect": "Chat on WhatsApp"
   },
   "footer": {
-    "description": "The premier luxury house for designer products. Uniting master craftsmanship and modern silhouettes for timeless sophistication.",
+    "description": "Lota Home - Homeware & Appliances | For your home, gifts, and lifestyle",
     "quickLinks": "Quick Links",
-    "collections": "Collections",
     "customerCare": "Customer Care",
     "contactUs": "Contact Us",
-    "copyright": "All Rights Reserved to Gazelle © 2026",
+    "copyright": "All Rights Reserved to Lota Home © 2026",
     "madeBy": "Made By",
     "marketopia": "Marketopia",
     "addressLabel": "Address",
@@ -292,14 +282,14 @@
   "privacyPolicy": {
     "eyebrow": "Legal & Privacy",
     "title": "Privacy Policy",
-    "intro": "This Privacy Policy explains how Gazelle handles personal information when you browse our website, contact us, or place an order.",
+    "intro": "This Privacy Policy explains how Lota Home handles personal information when you browse our website, contact us, or place an order.",
     "lastUpdatedLabel": "Last updated",
     "lastUpdated": "September 2, 2026",
     "sections": [
       {
         "title": "1. Scope of this policy",
         "paragraphs": [
-          "This policy applies to information collected through the Gazelle website and its related customer-service channels when you use our services or place an order.",
+          "This policy applies to information collected through the Lota Home website and its related customer-service channels when you use our services or place an order.",
           "It does not cover the practices of third-party websites or services, including payment providers, which are governed by their own policies."
         ]
       },
@@ -365,7 +355,7 @@
   "deliveryShippingPolicy": {
     "eyebrow": "Orders & Delivery",
     "title": "Delivery & Shipping Policy",
-    "intro": "This policy explains how delivery is arranged for orders placed through Gazelle and what you can expect before your order reaches you.",
+    "intro": "This policy explains how delivery is arranged for orders placed through Lota Home and what you can expect before your order reaches you.",
     "lastUpdatedLabel": "Last updated",
     "lastUpdated": "September 2, 2026",
     "sections": [

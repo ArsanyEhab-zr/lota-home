@@ -14,12 +14,12 @@ import { Link } from "@/i18n/routing";
 function ProductDetailsSkeleton() {
   return (
     <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16">
-      <div className="aspect-4/5 animate-pulse border border-[var(--accent-sand)] bg-[var(--bg-secondary)] lg:col-span-7" />
+      <div className="aspect-square animate-pulse rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] lg:col-span-7" />
       <div className="space-y-5 lg:col-span-5">
-        <div className="h-4 w-1/4 animate-pulse bg-[var(--bg-elevated)]" />
-        <div className="h-12 w-4/5 animate-pulse bg-[var(--bg-elevated)]" />
-        <div className="h-8 w-1/3 animate-pulse bg-[var(--bg-elevated)]" />
-        <div className="h-24 animate-pulse bg-[var(--bg-elevated)]" />
+        <div className="h-4 w-1/4 rounded-full animate-pulse bg-[var(--bg-elevated)]" />
+        <div className="h-10 w-4/5 rounded-xl animate-pulse bg-[var(--bg-elevated)]" />
+        <div className="h-8 w-1/3 rounded-lg animate-pulse bg-[var(--bg-elevated)]" />
+        <div className="h-24 rounded-2xl animate-pulse bg-[var(--bg-elevated)]" />
       </div>
     </div>
   );

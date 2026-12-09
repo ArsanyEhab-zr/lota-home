@@ -13,7 +13,6 @@ import {
   contentText,
   directionForLocale,
   getMailtoHref,
-  getSafeHttpUrl,
   getSocialLinks,
   getTelHref,
   getWhatsAppHref,
@@ -31,9 +30,9 @@ interface MobileMenuProps {
 
 function MobileMenuSkeleton() {
   return (
-    <div className="flex flex-1 flex-col gap-4 px-6 py-6" aria-busy="true">
+    <div className="flex flex-1 flex-col gap-3 px-6 py-6" aria-busy="true">
       {Array.from({ length: 5 }).map((_, index) => (
-        <div key={index} className="h-10 animate-pulse bg-[var(--bg-elevated)]" />
+        <div key={index} className="h-10 animate-pulse rounded-xl bg-[var(--bg-elevated)]" />
       ))}
     </div>
   );
@@ -62,15 +61,19 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   const navigationDirection =
     contentDirection(navigation) ?? directionForLocale(settings?.requestedLocale) ?? (locale === "ar" ? "rtl" : "ltr");
   const isRtl = navigationDirection === "rtl";
+  const isAr = (settings?.requestedLocale ?? locale) === "ar";
+
+  const rawBrandName = contentText(settings?.brandName);
+  const brandName = rawBrandName || (isAr ? "لؤطة هوم" : "Lota Home");
+
   const navLinks = [
-    { href: "/", label: contentText(navigation?.home) },
-    { href: "/collections", label: contentText(navigation?.collections) },
-    { href: "/about", label: contentText(navigation?.about) },
-    { href: "/contact", label: contentText(navigation?.contact) },
-    { href: "/orders", label: contentText(navigation?.orders) },
-  ].filter((link): link is { href: string; label: string } => Boolean(link.label));
-  const brandName = contentText(settings?.brandName);
-  const logo = getSafeHttpUrl(settings?.logo);
+    { href: "/", label: contentText(navigation?.home) || (isAr ? "الرئيسية" : "Home") },
+    { href: "/products", label: isAr ? "جميع المنتجات" : "All Products" },
+    { href: "/about", label: isAr ? "عن لؤطة هوم" : "About Us" },
+    { href: "/contact", label: contentText(navigation?.contact) || (isAr ? "تواصل معنا" : "Contact") },
+    { href: "/orders", label: contentText(navigation?.orders) || (isAr ? "طلباتي" : "Orders") },
+  ];
+
   const email = contentText(settings?.email);
   const phone = contentText(settings?.phone);
   const whatsapp = contentText(settings?.whatsapp);
@@ -90,57 +93,67 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
           />
 
           <motion.div
             initial={{ x: isRtl ? "100%" : "-100%" }}
             animate={{ x: 0 }}
             exit={{ x: isRtl ? "100%" : "-100%" }}
-            transition={{ type: "spring", damping: 26, stiffness: 260 }}
+            transition={{ type: "spring", damping: 28, stiffness: 280 }}
             dir={navigationDirection}
             className={`relative z-10 flex h-full w-4/5 max-w-xs flex-col bg-[var(--bg-primary)] shadow-2xl ${
               isRtl ? "ml-auto border-l" : "mr-auto border-r"
-            } border-[var(--accent-sand)]`}
+            } border-[var(--border-subtle)]`}
           >
-            <div className="flex items-center justify-between border-b border-[var(--accent-sand)] px-6 py-5">
-              {(brandName || logo) && (
-                <Link href="/" onClick={onClose} className="flex items-center gap-3">
-                  {logo && (
-                    <div className="relative h-8 w-8">
-                      <Image src={logo} alt={brandName ?? ""} fill className="object-contain" priority />
-                    </div>
-                  )}
-                  {brandName && (
-                    <span className="font-serif text-xl font-semibold uppercase tracking-[0.2em] text-[var(--text-primary)]">
-                      {brandName}
-                    </span>
-                  )}
-                </Link>
-              )}
+            {/* Drawer Header */}
+            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-6 py-5 bg-[var(--bg-secondary)]/50">
+              <Link href="/" onClick={onClose} className="flex items-center gap-3">
+                <div className="relative h-11 w-11 shrink-0 rounded-xl bg-white/95 p-1 ring-1 ring-[var(--border-subtle)] shadow-xs">
+                  <Image
+                    src="/logo.png"
+                    unoptimized
+                    alt={brandName}
+                    fill
+                    sizes="44px"
+                    className="object-contain"
+                    priority
+                  />
+                </div>
+                <div className="flex flex-col">
+                  <span className="font-bold text-lg text-[var(--brand-primary)] leading-tight font-sans">
+                    {brandName}
+                  </span>
+                  <span className="text-[10px] text-[var(--color-secondary)]">
+                    {isAr ? "للأدوات المنزلية والأجهزة" : "Homeware & Appliances"}
+                  </span>
+                </div>
+              </Link>
               <button
                 onClick={onClose}
-                className="rounded-full p-2 text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-secondary)] hover:text-[var(--accent-gold)]"
+                className="rounded-full p-2 text-[var(--brand-primary)] transition-colors hover:bg-[var(--color-secondary-mint)]/50"
                 aria-label={common("close")}
               >
                 <RiCloseLine className="h-6 w-6" />
               </button>
             </div>
 
-            <div className="flex items-center justify-between border-b border-[var(--accent-sand)] bg-[var(--bg-secondary)] px-6 py-3">
-              <span className="text-xs text-[var(--text-secondary)]">{t("language")}:</span>
+            {/* Quick settings bar */}
+            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-6 py-3">
+              <span className="text-xs font-medium text-[var(--text-secondary)]">{t("language")}:</span>
               <div className="flex items-center gap-2">
                 <LanguageSwitcher />
                 <ThemeToggle />
               </div>
             </div>
 
+            {/* Navigation Links */}
             {isLoading ? (
               <MobileMenuSkeleton />
             ) : (
-              <div className="flex-1 space-y-1 overflow-y-auto px-6 py-6">
+              <div className="flex-1 space-y-1.5 overflow-y-auto px-4 py-5">
                 {navLinks.map((link) => {
                   const isActive = pathname === link.href;
 
@@ -149,10 +162,10 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                       key={link.href}
                       href={link.href}
                       onClick={onClose}
-                      className={`block px-3 py-3 font-serif text-base uppercase tracking-wider transition-colors ${
+                      className={`block rounded-xl px-4 py-3 text-sm font-semibold transition-all ${
                         isActive
-                          ? "border-s-2 border-[var(--accent-gold-deep)] bg-[var(--bg-secondary)] font-semibold text-[var(--accent-gold)]"
-                          : "text-[var(--text-primary)] hover:bg-[var(--bg-secondary)]/50 hover:text-[var(--accent-gold)]"
+                          ? "bg-[var(--color-primary-subtle)] font-bold text-[var(--brand-primary)] shadow-2xs"
+                          : "text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] hover:text-[var(--brand-primary)]"
                       }`}
                     >
                       {link.label}
@@ -162,43 +175,48 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               </div>
             )}
 
+            {/* Contact info footer in drawer */}
             {!isLoading && hasContactInfo && (
-              <div className="space-y-3 border-t border-[var(--accent-sand)] bg-[var(--bg-secondary)]/60 p-6 text-xs text-[var(--text-secondary)]">
+              <div className="space-y-3 border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/60 p-6 text-xs text-[var(--text-secondary)]">
                 {whatsappHref && whatsappDisplay && (
                   <a
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-[var(--text-primary)] hover:text-[var(--accent-gold)]"
+                    className="flex items-center gap-2.5 text-[var(--brand-primary)] font-medium hover:text-[var(--color-primary-light)]"
                   >
-                    <RiWhatsappLine className="h-4 w-4 text-emerald-400" />
+                    <RiWhatsappLine className="h-4 w-4 text-emerald-500" />
                     <span dir="ltr">{whatsappDisplay}</span>
                   </a>
                 )}
                 {phoneHref && phone && (
-                  <a href={phoneHref} className="flex items-center gap-2 text-[var(--text-primary)] hover:text-[var(--accent-gold)]">
-                    <RiPhoneLine className="h-4 w-4 text-[var(--accent-gold)]" />
+                  <a href={phoneHref} className="flex items-center gap-2.5 text-[var(--brand-primary)] font-medium hover:text-[var(--color-primary-light)]">
+                    <RiPhoneLine className="h-4 w-4 text-[var(--brand-secondary)]" />
                     <span dir="ltr">{phone}</span>
                   </a>
                 )}
                 {emailHref && email && (
-                  <a href={emailHref} className="flex items-center gap-2 text-[var(--text-primary)] hover:text-[var(--accent-gold)]">
-                    <RiMailLine className="h-4 w-4 text-[var(--accent-gold)]" />
+                  <a href={emailHref} className="flex items-center gap-2.5 text-[var(--brand-primary)] font-medium hover:text-[var(--color-primary-light)]">
+                    <RiMailLine className="h-4 w-4 text-[var(--brand-secondary)]" />
                     <span className="truncate" dir="ltr">{email}</span>
                   </a>
                 )}
-                {socialLinks.map((socialLink) => (
-                  <a
-                    key={socialLink.id ?? `${socialLink.platform}-${socialLink.url}`}
-                    href={socialLink.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-[var(--text-primary)] hover:text-[var(--accent-gold)]"
-                  >
-                    <SocialIcon platform={socialLink.platform} className="h-4 w-4 text-[var(--accent-gold)]" />
-                    <span>{socialLink.platform}</span>
-                  </a>
-                ))}
+                {socialLinks.length > 0 && (
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {socialLinks.map((socialLink) => (
+                      <a
+                        key={socialLink.id ?? `${socialLink.platform}-${socialLink.url}`}
+                        href={socialLink.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs text-[var(--brand-primary)] hover:border-[var(--brand-primary)]"
+                      >
+                        <SocialIcon platform={socialLink.platform} className="h-3.5 w-3.5 text-[var(--brand-primary)]" />
+                        <span>{socialLink.platform}</span>
+                      </a>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </motion.div>

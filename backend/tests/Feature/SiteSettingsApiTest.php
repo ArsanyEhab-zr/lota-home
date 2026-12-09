@@ -13,8 +13,8 @@ class SiteSettingsApiTest extends TestCase
     public function test_it_returns_image_urls_for_the_host_that_served_the_api(): void
     {
         SiteSetting::query()->create([
-            'brand_name_ar' => 'ØºØ²Ø§Ù„',
-            'brand_name_en' => 'Gazelle',
+            'brand_name_ar' => 'لؤطة هوم',
+            'brand_name_en' => 'Lota Home',
             'logo_path' => 'site/logo.webp',
         ]);
 
@@ -26,8 +26,8 @@ class SiteSettingsApiTest extends TestCase
     public function test_it_returns_editable_bilingual_payment_method_settings(): void
     {
         SiteSetting::query()->create([
-            'brand_name_ar' => 'غزال',
-            'brand_name_en' => 'Gazelle',
+            'brand_name_ar' => 'لؤطة هوم',
+            'brand_name_en' => 'Lota Home',
             'payment_methods' => [
                 [
                     'id' => 'card',
@@ -60,7 +60,7 @@ class SiteSettingsApiTest extends TestCase
             ->assertOk()
             ->assertJsonPath('data.paymentMethods.0.id', 'card')
             ->assertJsonPath('data.paymentMethods.0.enabled', true)
-            ->assertJsonPath('data.paymentMethods.0.availableForCheckout', false)
+            ->assertJsonPath('data.paymentMethods.0.availableForCheckout', true)
             ->assertJsonPath('data.paymentMethods.0.name', 'بطاقة بنكية')
             ->assertJsonPath('data.paymentMethods.0.description', 'دفع آمن وفوري.')
             ->assertJsonPath('data.paymentMethods.1.id', 'wallet')
@@ -74,7 +74,7 @@ class SiteSettingsApiTest extends TestCase
     public function test_it_returns_the_store_address_with_contact_settings(): void
     {
         SiteSetting::query()->create([
-            'brand_name_en' => 'Gazelle',
+            'brand_name_en' => 'Lota Home',
             'address' => 'Egypt , Alexandria, Egypt, 21524',
         ]);
 
@@ -86,7 +86,7 @@ class SiteSettingsApiTest extends TestCase
     public function test_it_hides_hero_and_about_images_when_disabled(): void
     {
         SiteSetting::query()->create([
-            'brand_name_en' => 'Gazelle',
+            'brand_name_en' => 'Lota Home',
             'hero_image_path' => 'site/hero.webp',
             'about_home_primary_image_path' => 'site/about-primary.webp',
             'about_home_secondary_image_path' => 'site/about-secondary.webp',

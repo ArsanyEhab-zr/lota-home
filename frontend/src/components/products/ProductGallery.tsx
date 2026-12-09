@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { getSafeHttpUrl } from "@/lib/siteContent";
 import { CatalogImagePlaceholder } from "@/components/ui/CatalogImagePlaceholder";
-
 import { motion, AnimatePresence } from "framer-motion";
 
 interface ProductGalleryProps {
@@ -21,18 +20,18 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
   const activeImage = usableImages[selectedIndex];
 
   return (
-    <div className="flex flex-col-reverse lg:flex-row gap-4">
+    <div className="flex flex-col-reverse lg:flex-row gap-4 items-start">
       {/* Thumbnail Strip */}
       {usableImages.length > 1 && (
-        <div className="flex lg:flex-col gap-3 overflow-x-auto lg:overflow-y-auto pb-2 lg:pb-0 shrink-0">
+        <div className="flex lg:flex-col gap-2.5 overflow-x-auto lg:overflow-y-auto pb-2 lg:pb-0 shrink-0 scrollbar-none">
           {usableImages.map((img, idx) => (
             <button
               key={idx}
               onClick={() => setActiveIdx(idx)}
-              className={`relative w-16 h-20 sm:w-20 sm:h-24 bg-[var(--bg-secondary)] border transition-all duration-300 shrink-0 cursor-pointer overflow-hidden ${
+              className={`relative w-16 h-16 sm:w-20 sm:h-20 aspect-square rounded-xl bg-[var(--bg-secondary)] border transition-all duration-200 shrink-0 cursor-pointer overflow-hidden ${
                 selectedIndex === idx
-                  ? "border-[var(--border-strong)] ring-2 ring-[var(--accent-gold-deep)] scale-102"
-                  : "border-[var(--accent-sand)] opacity-70 hover:opacity-100 hover:border-[var(--accent-gold-deep)]"
+                  ? "border-[var(--brand-primary)] ring-2 ring-[var(--brand-primary)]/40 shadow-xs scale-102"
+                  : "border-[var(--border-subtle)] opacity-70 hover:opacity-100 hover:border-[var(--brand-secondary)]"
               }`}
             >
               <Image
@@ -47,8 +46,8 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
         </div>
       )}
 
-      {/* Main Large Image */}
-      <div className="relative flex-1 aspect-4/5 sm:aspect-square lg:aspect-4/5 bg-[var(--bg-secondary)] border border-[var(--accent-sand)] overflow-hidden shadow-sm">
+      {/* Main Large Image (Aspect Square for Homeware & Appliances) */}
+      <div className="relative flex-1 w-full aspect-square bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-2xl overflow-hidden shadow-xs">
         <AnimatePresence mode="wait">
           {activeImage ? (
             <motion.div
@@ -56,7 +55,7 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
+              transition={{ duration: 0.35, ease: "easeOut" }}
               className="absolute inset-0"
             >
               <Image
@@ -69,7 +68,7 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
               />
             </motion.div>
           ) : (
-            <CatalogImagePlaceholder iconClassName="h-14 w-14" />
+            <CatalogImagePlaceholder iconClassName="h-16 w-16" />
           )}
         </AnimatePresence>
       </div>

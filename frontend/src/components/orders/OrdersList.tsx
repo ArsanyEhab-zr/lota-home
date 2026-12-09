@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Order, OrderStatus } from "@/types";
 import { Link } from "@/i18n/routing";
 import { useLocale, useTranslations } from "next-intl";
+import { getSafeHttpUrl } from "@/lib/siteContent";
 import {
   RiShoppingBag3Line,
   RiTruckLine,
@@ -89,7 +90,7 @@ export function OrdersList({ orders }: { orders: Order[] }) {
                     className="relative w-16 h-20 bg-[var(--bg-primary)] border border-[var(--accent-sand)] shrink-0 overflow-hidden"
                   >
                     <Image
-                      src={item.image}
+                      src={getSafeHttpUrl(item.image) || "/logo.png"}
                       alt={isRtl ? item.productTitleAr : item.productTitle}
                       fill
                       sizes="64px"

@@ -41,20 +41,10 @@ class PaymobController extends Controller
                 ->first();
         }
 
-        $isSuccess = filter_var($request->query('success'), FILTER_VALIDATE_BOOLEAN);
-        $transactionId = (string) ($request->query('id') ?: 'N/A');
-
+        // Browser query parameters are untrusted. Only a verified webhook may
+        // change payment status; the success page polls the persisted order.
         if ($order) {
-            if ($isSuccess) {
-                $this->paymobService->markOrderPaid($order, $transactionId, 'Paymob Redirect', $request->all());
-
-                return redirect()->away("{$frontendBase}/{$locale}/order-success/{$order->order_number}?payment=success");
-            }
-
-            $reason = (string) ($request->query('data_message') ?: 'Payment was not completed or was cancelled.');
-            $this->paymobService->markOrderFailed($order, $transactionId, $reason, $request->all());
-
-            return redirect()->away("{$frontendBase}/{$locale}/order-success/{$order->order_number}?payment=failed");
+            return redirect()->away("{$frontendBase}/{$locale}/order-success/{$order->order_number}");
         }
 
         Log::warning('Paymob redirect received without matching order', $request->all());
@@ -77,17 +67,19 @@ class PaymobController extends Controller
             'success' => $obj['success'] ?? null,
         ]);
 
-        // If HMAC secret is configured, verify signature
-        if (config('services.paymob.hmac')) {
-            $isValid = $this->paymobService->verifyHmac($obj, $receivedHmac);
-            if (! $isValid) {
-                Log::warning('Paymob webhook HMAC verification failed', [
-                    'received_hmac' => $receivedHmac,
-                    'transaction_id' => $obj['id'] ?? null,
-                ]);
+        // Fail closed when callback verification has not been configured.
+        if (! config('services.paymob.hmac')) {
+            return response()->json(['error' => 'Payment verification is not configured'], 503);
+        }
 
-                return response()->json(['error' => 'Invalid signature'], 403);
-            }
+        $isValid = $this->paymobService->verifyHmac($obj, $receivedHmac);
+        if (! $isValid) {
+            Log::warning('Paymob webhook HMAC verification failed', [
+                'received_hmac' => $receivedHmac,
+                'transaction_id' => $obj['id'] ?? null,
+            ]);
+
+            return response()->json(['error' => 'Invalid signature'], 403);
         }
 
         $orderNumber = $obj['special_reference']
@@ -120,7 +112,7 @@ class PaymobController extends Controller
         if ($isSuccess) {
             $source = 'Paymob Webhook';
             if (! empty($obj['source_data']['type'])) {
-                $source .= ' - ' . $obj['source_data']['type'];
+                $source .= ' - '.$obj['source_data']['type'];
             }
             $this->paymobService->markOrderPaid($order, $transactionId, $source, $payload);
         } else {

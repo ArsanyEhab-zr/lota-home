@@ -10,7 +10,7 @@ interface GuestContextType {
   clearGuestSession: () => void;
 }
 
-const GUEST_STORAGE_KEY = "gazelle_luxury_guest_v1";
+const GUEST_STORAGE_KEY = "locta_guest_v1";
 
 const GuestContext = createContext<GuestContextType | undefined>(undefined);
 

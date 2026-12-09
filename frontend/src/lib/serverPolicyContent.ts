@@ -110,10 +110,13 @@ export async function getEditablePolicyContent(
   policy: PolicyKey,
   locale: string
 ): Promise<EditablePolicyContent | undefined> {
-  const apiBaseUrl = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api").replace(
+  const apiBaseUrl = (process.env.NEXT_PUBLIC_API_URL ?? "").replace(
     /\/+$/,
     ""
   );
+  if (!apiBaseUrl) {
+    return undefined;
+  }
   const requestLocale: PolicyContentLocale = locale === "en" ? "en" : "ar";
 
   try {
@@ -121,7 +124,7 @@ export async function getEditablePolicyContent(
       `${apiBaseUrl}/policies/${encodeURIComponent(policy)}?locale=${requestLocale}`,
       {
         headers: { Accept: "application/json" },
-        next: { revalidate: 60 },
+        cache: "no-store",
       }
     );
 

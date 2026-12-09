@@ -13,7 +13,7 @@ class SitePolicyApiTest extends TestCase
     public function test_it_returns_the_editable_privacy_policy_in_the_requested_locale(): void
     {
         SiteSetting::query()->create([
-            'brand_name_en' => 'Gazelle',
+            'brand_name_en' => 'Lota Home',
             'default_locale' => 'en',
             'ar_enabled' => true,
             'en_enabled' => true,
@@ -33,7 +33,7 @@ class SitePolicyApiTest extends TestCase
     public function test_it_falls_back_to_the_enabled_policy_language(): void
     {
         SiteSetting::query()->create([
-            'brand_name_en' => 'Gazelle',
+            'brand_name_en' => 'Lota Home',
             'default_locale' => 'ar',
             'ar_enabled' => true,
             'en_enabled' => false,

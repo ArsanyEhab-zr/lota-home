@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\Collection;
 use App\Models\Product;
 use App\Models\ProductVariant;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -12,31 +11,6 @@ use Tests\TestCase;
 class WebpUploadLifecycleTest extends TestCase
 {
     use RefreshDatabase;
-
-    public function test_replacing_a_dashboard_image_converts_it_and_removes_the_previous_file(): void
-    {
-        Storage::fake('public');
-        $disk = Storage::disk('public');
-        $this->createPng($disk->path('collections/first.png'));
-
-        $collection = Collection::query()->create([
-            'slug' => 'image-lifecycle',
-            'title_en' => 'Image lifecycle',
-            'cover_image_path' => 'collections/first.png',
-        ]);
-
-        $this->assertSame('collections/first.webp', $collection->cover_image_path);
-        $disk->assertExists('collections/first.webp');
-        $disk->assertMissing('collections/first.png');
-
-        $this->createPng($disk->path('collections/second.png'));
-        $collection->update(['cover_image_path' => 'collections/second.png']);
-
-        $this->assertSame('collections/second.webp', $collection->fresh()->cover_image_path);
-        $disk->assertMissing('collections/first.webp');
-        $disk->assertMissing('collections/second.png');
-        $disk->assertExists('collections/second.webp');
-    }
 
     public function test_variant_images_can_be_reordered_and_the_first_becomes_the_cover(): void
     {

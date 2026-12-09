@@ -15,11 +15,11 @@ class OrderApiTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_it_rejects_card_and_wallet_even_when_the_dashboard_enables_them(): void
+    public function test_it_accepts_enabled_card_and_wallet_with_paymob_and_defers_stock_deduction(): void
     {
         SiteSetting::query()->create([
-            'brand_name_ar' => 'Gazelle Arabic',
-            'brand_name_en' => 'Gazelle',
+            'brand_name_ar' => 'لؤطة هوم',
+            'brand_name_en' => 'Lota Home',
             'payment_methods' => [
                 [
                     'id' => 'card',
@@ -48,6 +48,16 @@ class OrderApiTest extends TestCase
             ],
         ]);
 
+        $product = Product::create(['slug' => 'online-payment', 'title_en' => 'Online product', 'title_ar' => 'منتج', 'price' => 250, 'currency' => 'EGP']);
+        $variant = ProductVariant::create(['product_id' => $product->id, 'sku' => 'ONLINE-001', 'stock' => 10]);
+        $mock = \Mockery::mock(\App\Services\PaymobService::class);
+        foreach (['card', 'wallet'] as $method) {
+            $mock->shouldReceive('createIntention')->once()
+                ->with(\Mockery::type(Order::class), $method, 'en')
+                ->andReturn(['payment_url' => 'https://example.test/pay/'.$method, 'client_secret' => 'test-secret']);
+        }
+        $this->app->instance(\App\Services\PaymobService::class, $mock);
+
         $basePayload = [
             'customer' => [
                 'fullName' => 'Test Customer',
@@ -60,34 +70,34 @@ class OrderApiTest extends TestCase
                 'building' => '10',
                 'floorApartment' => '4A',
             ],
-            // Validation only needs IDs here. The payment-method check runs
-            // before inventory lookups, so a blocked method cannot reach order
-            // creation or stock changes.
             'items' => [[
-                'productId' => '999',
-                'variantId' => '999',
+                'productId' => (string) $product->id,
+                'variantId' => (string) $variant->id,
                 'quantity' => 1,
             ]],
         ];
 
         foreach (['card', 'wallet'] as $paymentMethod) {
-            $this->postJson('/api/orders', [...$basePayload, 'paymentMethod' => $paymentMethod])
-                ->assertUnprocessable()
-                ->assertJsonValidationErrors('paymentMethod');
+            $response = $this->postJson('/api/orders?locale=en', [...$basePayload, 'paymentMethod' => $paymentMethod])
+                ->assertCreated()->assertJsonPath('data.paymentUrl', 'https://example.test/pay/'.$paymentMethod);
+            $order = Order::where('order_number', $response->json('data.orderNumber'))->firstOrFail();
+            $this->assertSame('Pending', $order->payment_status);
+            $this->assertNull($order->stock_deducted_at);
+            $this->assertSame(10, $variant->fresh()->stock);
         }
 
-        $this->assertDatabaseCount('orders', 0);
+        $this->assertDatabaseCount('orders', 2);
     }
 
     public function test_it_looks_up_an_order_by_case_insensitive_order_number(): void
     {
-        $order = $this->createOrderForLookup('GZL-ABC1234');
+        $order = $this->createOrderForLookup('LTA-ABC1234');
 
-        $this->getJson('/api/orders/lookup/gzl-abc1234')
+        $this->getJson('/api/orders/lookup/lta-abc1234')
             ->assertOk()
             ->assertJsonPath('success', true)
             ->assertJsonPath('data.id', (string) $order->id)
-            ->assertJsonPath('data.orderNumber', 'GZL-ABC1234')
+            ->assertJsonPath('data.orderNumber', 'LTA-ABC1234')
             ->assertJsonPath('data.customer.fullName', 'Lookup Customer')
             ->assertJsonPath('data.deliveryAddress.city', 'Cairo')
             ->assertJsonPath('data.status', 'Confirmed');
@@ -95,7 +105,7 @@ class OrderApiTest extends TestCase
 
     public function test_it_does_not_allow_public_order_lookup_by_database_id(): void
     {
-        $order = $this->createOrderForLookup('GZL-DEF5678');
+        $order = $this->createOrderForLookup('LTA-DEF5678');
 
         $this->getJson("/api/orders/{$order->id}")
             ->assertNotFound();
@@ -146,7 +156,7 @@ class OrderApiTest extends TestCase
 
     public function test_it_returns_not_found_for_unknown_or_malformed_order_numbers(): void
     {
-        $this->getJson('/api/orders/lookup/GZL-ZYX9876')
+        $this->getJson('/api/orders/lookup/LTA-ZYX9876')
             ->assertNotFound();
 
         $this->getJson('/api/orders/lookup/123')
@@ -155,7 +165,7 @@ class OrderApiTest extends TestCase
 
     public function test_orders_cannot_be_listed_by_phone_or_accessed_through_otp(): void
     {
-        $this->createOrderForLookup('GZL-DEF5678');
+        $this->createOrderForLookup('LTA-DEF5678');
 
         // POST /orders remains available to place an order, so an attempted
         // phone-based GET correctly fails with 405 rather than leaking data.
@@ -171,8 +181,8 @@ class OrderApiTest extends TestCase
     public function test_it_calculates_order_totals_on_the_server_and_decrements_stock(): void
     {
         SiteSetting::query()->create([
-            'brand_name_ar' => 'Gazelle Arabic',
-            'brand_name_en' => 'Gazelle',
+            'brand_name_ar' => 'لؤطة هوم',
+            'brand_name_en' => 'Lota Home',
             'currency' => 'SAR',
             'free_shipping_threshold' => 3000,
             'delivery_fee' => 100,
@@ -319,8 +329,8 @@ class OrderApiTest extends TestCase
     public function test_card_payment_does_not_decrement_stock_until_payment_status_is_paid(): void
     {
         SiteSetting::query()->create([
-            'brand_name_ar' => 'Gazelle Arabic',
-            'brand_name_en' => 'Gazelle',
+            'brand_name_ar' => 'لؤطة هوم',
+            'brand_name_en' => 'Lota Home',
             'currency' => 'EGP',
             'free_shipping_threshold' => 3000,
             'delivery_fee' => 100,

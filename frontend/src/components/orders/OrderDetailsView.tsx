@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { Order } from "@/types";
 import { useLocale, useTranslations } from "next-intl";
+import { getSafeHttpUrl } from "@/lib/siteContent";
 import { OrderTrackingTimeline } from "./OrderTrackingTimeline";
 import { Link } from "@/i18n/routing";
 import {
@@ -63,7 +64,7 @@ export function OrderDetailsView({ order }: { order: Order }) {
                 <div key={idx} className="py-4 first:pt-0 last:pb-0 flex items-center gap-4">
                   <div className="relative w-18 h-22 bg-[var(--bg-primary)] border border-[var(--accent-sand)] shrink-0 overflow-hidden">
                     <Image
-                      src={item.image}
+                      src={getSafeHttpUrl(item.image) || "/logo.png"}
                       alt={title}
                       fill
                       sizes="80px"

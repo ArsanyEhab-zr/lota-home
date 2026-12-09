@@ -205,8 +205,8 @@ class SiteSettingResource extends Resource
                         ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp']),
                     self::localizedTabs('hero', static fn (): array => self::heroFields()),
                 ]),
-                Tab::make(AdminText::get('عن غزال', 'About'))->schema([
-                    Section::make(AdminText::get('قسم عن غزال في الصفحة الرئيسية', 'Home about section'))->schema([
+                Tab::make(AdminText::get('عن لؤطة هوم', 'About'))->schema([
+                    Section::make(AdminText::get('قسم عن لؤطة هوم في الصفحة الرئيسية', 'Home about section'))->schema([
                         Toggle::make('show_about_images')
                             ->label(AdminText::get('إظهار صور قسم وصفحة من نحن', 'Show About section and page images'))
                             ->helperText(AdminText::get('إيقافه يخفي كل صور «من نحن» من الموقع دون حذفها.', 'Turn this off to hide all About images from the storefront without deleting them.'))
@@ -355,7 +355,6 @@ class SiteSettingResource extends Resource
             Grid::make(2)->schema([
                 TextInput::make('home')->label(AdminText::get('الرئيسية', 'Home')),
                 TextInput::make('products')->label(AdminText::get('المنتجات', 'Products')),
-                TextInput::make('collections')->label(AdminText::get('المجموعات', 'Collections')),
                 TextInput::make('about')->label(AdminText::get('من نحن', 'About')),
                 TextInput::make('contact')->label(AdminText::get('تواصل', 'Contact')),
                 TextInput::make('orders')->label(AdminText::get('الطلبات', 'Orders')),

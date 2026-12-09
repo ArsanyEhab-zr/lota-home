@@ -179,15 +179,15 @@ export function AddressFormModal({
       />
 
       {/* Modal Content */}
-      <div className="relative w-full max-w-lg bg-[var(--bg-primary)] border border-[var(--accent-gold-deep)] shadow-2xl z-10 max-h-[90vh] overflow-y-auto">
+      <div className="relative w-full max-w-lg rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] shadow-2xl z-10 max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-[var(--accent-sand)] bg-[var(--bg-card)]">
-          <h3 className="font-serif text-lg font-bold text-[var(--text-primary)]">
+        <div className="flex items-center justify-between px-6 py-4.5 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]/50">
+          <h3 className="font-sans text-base font-bold text-[var(--brand-primary)]">
             {initialAddress?.id ? t("editAddress") : t("addAddress")}
           </h3>
           <button
             onClick={onClose}
-            className="p-1.5 text-[var(--text-primary)] hover:text-[var(--accent-gold)] rounded-full hover:bg-[var(--bg-secondary)]"
+            className="p-1.5 text-[var(--text-secondary)] hover:text-[var(--brand-primary)] rounded-full hover:bg-[var(--color-secondary-mint)]/40 transition-colors cursor-pointer"
           >
             <RiCloseLine className="w-5 h-5" />
           </button>
@@ -196,13 +196,13 @@ export function AddressFormModal({
         {/* Form */}
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {submissionError && (
-            <p role="alert" className="rounded-sm border border-red-800/60 bg-red-950/40 px-3 py-2 text-xs text-red-300">
+            <p role="alert" className="rounded-xl border border-red-300 bg-red-50 dark:bg-red-950/40 px-3 py-2 text-xs text-red-600 dark:text-red-300">
               {submissionError}
             </p>
           )}
           {/* Label selector */}
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] mb-2">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)] mb-2">
               {t("label")}
             </label>
             <div className="grid grid-cols-3 gap-2">
@@ -214,10 +214,10 @@ export function AddressFormModal({
                     key={item.key}
                     type="button"
                     onClick={() => setFormData({ ...formData, label: item.key })}
-                    className={`flex items-center justify-center gap-1.5 py-2.5 px-3 border text-xs font-medium transition-all cursor-pointer ${
+                    className={`flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                       isSelected
-                        ? "bg-[var(--bg-dark)] text-[var(--text-light)] border-[var(--border-strong)]"
-                        : "bg-[var(--bg-card)] text-[var(--text-primary)] border-[var(--accent-sand)] hover:border-[var(--accent-gold-deep)]"
+                        ? "bg-[var(--brand-primary)] text-white border-[var(--brand-primary)] shadow-xs"
+                        : "bg-[var(--bg-secondary)] text-[var(--brand-primary)] border-[var(--border-subtle)] hover:border-[var(--brand-secondary)]"
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
@@ -231,7 +231,7 @@ export function AddressFormModal({
           {/* Recipient Full Name & Phone */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] mb-1">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)] mb-1">
                 {t("recipientName")} *
               </label>
               <input
@@ -239,16 +239,16 @@ export function AddressFormModal({
                 required
                 value={formData.fullName}
                 onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                className={`w-full px-3.5 py-2.5 bg-[var(--bg-card)] border text-xs text-[var(--text-primary)] focus:border-[var(--accent-gold)] focus:outline-hidden ${
-                  errors.fullName ? "border-red-500" : "border-[var(--accent-sand)]"
+                className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border text-xs font-medium text-[var(--brand-primary)] focus:border-[var(--brand-primary)] focus:ring-1 focus:ring-[var(--brand-primary)] focus:outline-hidden transition-all ${
+                  errors.fullName ? "border-red-400 focus:border-red-500" : "border-[var(--border-subtle)]"
                 }`}
                 placeholder={locale === "ar" ? "الاسم الثلاثي" : "Full Name"}
               />
-              {errors.fullName && <p className="mt-1 text-[11px] text-red-400">{errors.fullName}</p>}
+              {errors.fullName && <p className="mt-1 text-[11px] text-red-500 font-medium">{errors.fullName}</p>}
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] mb-1">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)] mb-1">
                 {t("recipientPhone")} *
               </label>
               <input
@@ -256,27 +256,27 @@ export function AddressFormModal({
                 required
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                className={`w-full px-3.5 py-2.5 bg-[var(--bg-card)] border text-xs text-[var(--text-primary)] focus:border-[var(--accent-gold)] focus:outline-hidden ${
-                  errors.phone ? "border-red-500" : "border-[var(--accent-sand)]"
+                className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border text-xs font-medium text-[var(--brand-primary)] focus:border-[var(--brand-primary)] focus:ring-1 focus:ring-[var(--brand-primary)] focus:outline-hidden transition-all ${
+                  errors.phone ? "border-red-400 focus:border-red-500" : "border-[var(--border-subtle)]"
                 }`}
                 placeholder="01xxxxxxxxx"
               />
-              {errors.phone && <p className="mt-1 text-[11px] text-red-400">{errors.phone}</p>}
+              {errors.phone && <p className="mt-1 text-[11px] text-red-500 font-medium">{errors.phone}</p>}
             </div>
           </div>
 
           {/* City / Governorate & Area */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] mb-1">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)] mb-1">
                 {t("city")} *
               </label>
               <select
                 required
                 value={isSelectedCityAvailable ? formData.city : ""}
                 onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                className={`w-full px-3.5 py-2.5 bg-[var(--bg-card)] border text-xs text-[var(--text-primary)] focus:border-[var(--accent-gold)] focus:outline-hidden ${
-                  errors.city ? "border-red-500" : "border-[var(--accent-sand)]"
+                className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border text-xs font-medium text-[var(--brand-primary)] focus:border-[var(--brand-primary)] focus:ring-1 focus:ring-[var(--brand-primary)] focus:outline-hidden transition-all ${
+                  errors.city ? "border-red-400 focus:border-red-500" : "border-[var(--border-subtle)]"
                 }`}
               >
                 {!isSelectedCityAvailable && (
@@ -290,11 +290,11 @@ export function AddressFormModal({
                   </option>
                 ))}
               </select>
-              {errors.city && <p className="mt-1 text-[11px] text-red-400">{errors.city}</p>}
+              {errors.city && <p className="mt-1 text-[11px] text-red-500 font-medium">{errors.city}</p>}
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] mb-1">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)] mb-1">
                 {t("area")} *
               </label>
               <input
@@ -302,18 +302,18 @@ export function AddressFormModal({
                 required
                 value={formData.area}
                 onChange={(e) => setFormData({ ...formData, area: e.target.value })}
-                className={`w-full px-3.5 py-2.5 bg-[var(--bg-card)] border text-xs text-[var(--text-primary)] focus:border-[var(--accent-gold)] focus:outline-hidden ${
-                  errors.area ? "border-red-500" : "border-[var(--accent-sand)]"
+                className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border text-xs font-medium text-[var(--brand-primary)] focus:border-[var(--brand-primary)] focus:ring-1 focus:ring-[var(--brand-primary)] focus:outline-hidden transition-all ${
+                  errors.area ? "border-red-400 focus:border-red-500" : "border-[var(--border-subtle)]"
                 }`}
                 placeholder={locale === "ar" ? "مثال: التجمع الخامس / المعادي" : "e.g. New Cairo / Zamalek"}
               />
-              {errors.area && <p className="mt-1 text-[11px] text-red-400">{errors.area}</p>}
+              {errors.area && <p className="mt-1 text-[11px] text-red-500 font-medium">{errors.area}</p>}
             </div>
           </div>
 
           {/* Street Address */}
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] mb-1">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)] mb-1">
               {t("street")} *
             </label>
             <input
@@ -321,18 +321,18 @@ export function AddressFormModal({
               required
               value={formData.street}
               onChange={(e) => setFormData({ ...formData, street: e.target.value })}
-              className={`w-full px-3.5 py-2.5 bg-[var(--bg-card)] border text-xs text-[var(--text-primary)] focus:border-[var(--accent-gold)] focus:outline-hidden ${
-                errors.street ? "border-red-500" : "border-[var(--accent-sand)]"
+              className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border text-xs font-medium text-[var(--brand-primary)] focus:border-[var(--brand-primary)] focus:ring-1 focus:ring-[var(--brand-primary)] focus:outline-hidden transition-all ${
+                errors.street ? "border-red-400 focus:border-red-500" : "border-[var(--border-subtle)]"
               }`}
               placeholder={locale === "ar" ? "اسم الشارع بالتفصيل" : "Street name and details"}
             />
-            {errors.street && <p className="mt-1 text-[11px] text-red-400">{errors.street}</p>}
+            {errors.street && <p className="mt-1 text-[11px] text-red-500 font-medium">{errors.street}</p>}
           </div>
 
           {/* Building & Floor/Apartment */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] mb-1">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)] mb-1">
                 {t("building")} *
               </label>
               <input
@@ -340,16 +340,16 @@ export function AddressFormModal({
                 required
                 value={formData.building}
                 onChange={(e) => setFormData({ ...formData, building: e.target.value })}
-                className={`w-full px-3.5 py-2.5 bg-[var(--bg-card)] border text-xs text-[var(--text-primary)] focus:border-[var(--accent-gold)] focus:outline-hidden ${
-                  errors.building ? "border-red-500" : "border-[var(--accent-sand)]"
+                className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border text-xs font-medium text-[var(--brand-primary)] focus:border-[var(--brand-primary)] focus:ring-1 focus:ring-[var(--brand-primary)] focus:outline-hidden transition-all ${
+                  errors.building ? "border-red-400 focus:border-red-500" : "border-[var(--border-subtle)]"
                 }`}
                 placeholder={locale === "ar" ? "رقم العمارة" : "Building No."}
               />
-              {errors.building && <p className="mt-1 text-[11px] text-red-400">{errors.building}</p>}
+              {errors.building && <p className="mt-1 text-[11px] text-red-500 font-medium">{errors.building}</p>}
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] mb-1">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)] mb-1">
                 {t("floor")} *
               </label>
               <input
@@ -357,43 +357,43 @@ export function AddressFormModal({
                 required
                 value={formData.floorApartment}
                 onChange={(e) => setFormData({ ...formData, floorApartment: e.target.value })}
-                className={`w-full px-3.5 py-2.5 bg-[var(--bg-card)] border text-xs text-[var(--text-primary)] focus:border-[var(--accent-gold)] focus:outline-hidden ${
-                  errors.floorApartment ? "border-red-500" : "border-[var(--accent-sand)]"
+                className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border text-xs font-medium text-[var(--brand-primary)] focus:border-[var(--brand-primary)] focus:ring-1 focus:ring-[var(--brand-primary)] focus:outline-hidden transition-all ${
+                  errors.floorApartment ? "border-red-400 focus:border-red-500" : "border-[var(--border-subtle)]"
                 }`}
                 placeholder={locale === "ar" ? "الدور / رقم الشقة" : "Floor / Apt No."}
               />
-              {errors.floorApartment && <p className="mt-1 text-[11px] text-red-400">{errors.floorApartment}</p>}
+              {errors.floorApartment && <p className="mt-1 text-[11px] text-red-500 font-medium">{errors.floorApartment}</p>}
             </div>
           </div>
 
           {/* Additional details */}
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] mb-1">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)] mb-1">
               {t("details")}
             </label>
             <input
               type="text"
               value={formData.details}
               onChange={(e) => setFormData({ ...formData, details: e.target.value })}
-              className="w-full px-3.5 py-2.5 bg-[var(--bg-card)] border border-[var(--accent-sand)] text-xs text-[var(--text-primary)] focus:border-[var(--accent-gold)] focus:outline-hidden"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-xs font-medium text-[var(--brand-primary)] focus:border-[var(--brand-primary)] focus:ring-1 focus:ring-[var(--brand-primary)] focus:outline-hidden transition-all"
               placeholder={locale === "ar" ? "علامة مميزة (مثال: بجوار صيدلية...)" : "Landmark / special notes"}
             />
           </div>
 
           {/* Submit CTA */}
-          <div className="pt-4 flex items-center justify-end gap-3 border-t border-[var(--accent-sand)]">
+          <div className="pt-4 flex items-center justify-end gap-3 border-t border-[var(--border-subtle)]">
             <button
               type="button"
               onClick={onClose}
               disabled={isSaving}
-              className="px-5 py-2.5 bg-transparent border border-[var(--border-strong)]/30 text-[var(--text-primary)] text-xs uppercase tracking-wider font-medium hover:bg-[var(--bg-secondary)] transition-colors cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-[var(--color-secondary-mint)] text-[var(--brand-primary)] text-xs font-bold hover:bg-[var(--color-secondary-mint)]/70 transition-colors cursor-pointer"
             >
               {tc("cancel")}
             </button>
             <button
               type="submit"
               disabled={isSaving}
-              className="flex items-center gap-1.5 px-6 py-2.5 bg-[var(--bg-dark)] text-[var(--text-light)] text-xs uppercase tracking-wider font-semibold hover:bg-[var(--accent-gold-dark)] transition-colors shadow-md cursor-pointer"
+              className="flex items-center gap-1.5 px-6 py-2.5 rounded-xl bg-[var(--brand-primary)] text-white text-xs font-bold hover:bg-[var(--brand-primary-dark)] transition-all shadow-xs cursor-pointer active:scale-95"
             >
               <RiSaveLine className="w-4 h-4" />
               <span>{isSaving ? tc("loading") : t("saveAddress")}</span>

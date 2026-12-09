@@ -1,9 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AddressController;
-use App\Http\Controllers\Api\CollectionController;
 use App\Http\Controllers\Api\ContactMessageController;
-use App\Http\Controllers\Api\FcmController;
 use App\Http\Controllers\Api\MetaEventController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\PaymobController;
@@ -22,8 +20,6 @@ Route::get('/policies/{policy}', [SiteContentController::class, 'policy'])
 
 Route::get('/products', [ProductController::class, 'index']);
 Route::get('/products/{slug}', [ProductController::class, 'show']);
-Route::get('/collections', [CollectionController::class, 'index']);
-Route::get('/collections/{slug}', [CollectionController::class, 'show']);
 
 Route::post('/orders', [OrderController::class, 'store']);
 // Guest order numbers are deliberately opaque. Keep this route ahead of the
@@ -42,7 +38,3 @@ Route::post('/contact', [ContactMessageController::class, 'store']);
 // Paymob Integration Callbacks
 Route::get('/paymob/redirect', [PaymobController::class, 'redirect'])->name('paymob.redirect');
 Route::post('/paymob/webhook', [PaymobController::class, 'webhook'])->name('paymob.webhook');
-
-// FCM Push Notifications (Mobile App)
-Route::post('/admin/fcm-token', [FcmController::class, 'storeToken']);
-Route::post('/admin/test-notification', [FcmController::class, 'testNotification']);

@@ -17,14 +17,10 @@ class ProductController extends Controller
         $locale = ApiTransformer::effectiveLocale($settings, $request->string('locale')->toString());
         $query = Product::query()
             ->where('is_active', true)
-            ->with(['collection', 'category', 'images', 'variants']);
-
-        if ($collection = $request->string('collection')->trim()->toString()) {
-            $query->whereHas('collection', fn ($builder) => $builder->where('slug', $collection));
-        }
+            ->with(['category', 'images', 'variants']);
 
         if ($category = $request->string('category')->trim()->toString()) {
-            $query->whereHas('category', fn ($builder) => $builder->where('slug', $category));
+            $query->whereHas('category', fn ($builder) => $builder->where('slug', $category)->where('is_active', true));
         }
 
         if ($search = $request->string('search')->trim()->toString()) {
@@ -69,14 +65,14 @@ class ProductController extends Controller
         $product = Product::query()
             ->where('slug', $slug)
             ->where('is_active', true)
-            ->with(['collection', 'category', 'images', 'variants'])
+            ->with(['category', 'images', 'variants'])
             ->firstOrFail();
 
         $related = Product::query()
             ->where('is_active', true)
             ->whereKeyNot($product->id)
-            ->when($product->collection_id, fn ($query) => $query->where('collection_id', $product->collection_id))
-            ->with(['collection', 'category', 'images', 'variants'])
+            ->when($product->category_id, fn ($query) => $query->where('category_id', $product->category_id))
+            ->with(['category', 'images', 'variants'])
             ->limit(4)
             ->get();
 

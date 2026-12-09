@@ -128,11 +128,11 @@ test("a pending purchase can be claimed once across browser tabs", () => {
 
   try {
     const { markPendingMetaPurchase, claimPendingMetaPurchase } = require("../src/lib/metaPurchase.ts");
-    markPendingMetaPurchase("GZL-ORDER1");
-    markPendingMetaPurchase("GZL-ORDER2");
-    assert.equal(claimPendingMetaPurchase("GZL-ORDER1"), true);
-    assert.equal(claimPendingMetaPurchase("GZL-ORDER1"), false);
-    assert.equal(claimPendingMetaPurchase("GZL-ORDER2"), true);
+    markPendingMetaPurchase("LTA-ORDER1");
+    markPendingMetaPurchase("LTA-ORDER2");
+    assert.equal(claimPendingMetaPurchase("LTA-ORDER1"), true);
+    assert.equal(claimPendingMetaPurchase("LTA-ORDER1"), false);
+    assert.equal(claimPendingMetaPurchase("LTA-ORDER2"), true);
   } finally {
     globalThis.localStorage = previous.localStorage;
     globalThis.sessionStorage = previous.sessionStorage;

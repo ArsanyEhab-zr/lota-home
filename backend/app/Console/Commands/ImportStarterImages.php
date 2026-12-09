@@ -9,32 +9,26 @@ use Illuminate\Support\Facades\Storage;
 
 class ImportStarterImages extends Command
 {
-    protected $signature = 'gazelle:import-starter-images {--force : Download images again even if WebP files already exist}';
+    protected $signature = 'lota:import-starter-images {--force : Download images again even if WebP files already exist}';
 
     protected $description = 'Imports the starter catalog images into local public storage as WebP files.';
 
     public function handle(WebpImageService $webpImageService): int
     {
         $sources = [
-            'monolith' => 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=85&w=1600&fit=crop&fm=jpg',
-            'evening' => 'https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?q=85&w=1600&fit=crop&fm=jpg',
-            'everyday' => 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?q=85&w=1600&fit=crop&fm=jpg',
-            'noir' => 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?q=85&w=1600&fit=crop&fm=jpg',
-            'petite' => 'https://images.unsplash.com/photo-1594223274512-ad4803739b7c?q=85&w=1600&fit=crop&fm=jpg',
-            'voyage' => 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=85&w=1600&fit=crop&fm=jpg',
+            'monolith' => 'https://images.unsplash.com/photo-1556910103-1c02745a872f?q=85&w=1600&fit=crop&fm=jpg',
+            'evening' => 'https://images.unsplash.com/photo-1495474472202-51147a46979a?q=85&w=1600&fit=crop&fm=jpg',
+            'everyday' => 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=85&w=1600&fit=crop&fm=jpg',
+            'noir' => 'https://images.unsplash.com/photo-1584990347449-397a692ff8c0?q=85&w=1600&fit=crop&fm=jpg',
+            'petite' => 'https://images.unsplash.com/photo-1615865417491-9941019fbc00?q=85&w=1600&fit=crop&fm=jpg',
+            'voyage' => 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=85&w=1600&fit=crop&fm=jpg',
         ];
         $targets = [
-            'seed/site/hero/gazelle-hero.webp' => 'voyage',
+            'seed/site/hero/lota-hero.webp' => 'voyage',
             'seed/site/about/home-primary.webp' => 'everyday',
             'seed/site/about/home-secondary.webp' => 'petite',
             'seed/site/about/about-page.webp' => 'noir',
 
-            'seed/collections/the-signature-collection.webp' => 'monolith',
-            'seed/collections/evening-and-gala.webp' => 'evening',
-            'seed/collections/everyday-elegance.webp' => 'everyday',
-            'seed/collections/monochrome-noir.webp' => 'noir',
-            'seed/collections/the-petite-series.webp' => 'petite',
-            'seed/collections/weekend-and-travel.webp' => 'voyage',
 
             'seed/products/monolith-01.webp' => 'monolith',
             'seed/products/monolith-02.webp' => 'monolith',

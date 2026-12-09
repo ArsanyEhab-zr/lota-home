@@ -3,7 +3,6 @@
 namespace App\Support;
 
 use App\Models\Address;
-use App\Models\Collection;
 use App\Models\Customer;
 use App\Models\Order;
 use App\Models\Product;
@@ -26,9 +25,9 @@ class ApiTransformer
         $brand = self::pair($settings, 'brand_name', $settings, $locale);
 
         return [
-            'brandName' => $brand['current']['value'] ?? 'Gazelle',
-            'brandNameAr' => $brand['ar']['value'] ?? 'Gazelle',
-            'brandNameEn' => $brand['en']['value'] ?? 'Gazelle',
+            'brandName' => $brand['current']['value'] ?? 'لؤطة هوم',
+            'brandNameAr' => $brand['ar']['value'] ?? 'لؤطة هوم',
+            'brandNameEn' => $brand['en']['value'] ?? 'Lota Home',
             'logo' => ApiImage::url($settings->logo_path),
             'email' => $settings->email,
             'phone' => $settings->phone,
@@ -70,16 +69,9 @@ class ApiTransformer
         $aboutPage = self::section($settings, 'about_page', $locale);
         $showHeroImage = $settings->shouldShowHeroImage();
         $showAboutImages = $settings->shouldShowAboutImages();
-        $collections = Collection::query()
-            ->where('is_active', true)
-            ->withCount(['products' => fn ($query) => $query->where('is_active', true)])
-            ->orderByDesc('is_featured')
-            ->orderBy('sort_order')
-            ->limit(6)
-            ->get();
         $products = Product::query()
             ->where('is_active', true)
-            ->with(['collection', 'category', 'images', 'variants'])
+            ->with(['category', 'images', 'variants'])
             ->orderByDesc('is_featured')
             ->orderBy('sort_order')
             ->limit(6)
@@ -112,7 +104,6 @@ class ApiTransformer
             ],
             'contact' => self::section($settings, 'contact', $locale),
             'footer' => self::section($settings, 'footer', $locale),
-            'collections' => $collections->map(fn (Collection $collection) => self::collection($collection, $settings, $locale))->values()->all(),
             'products' => $products->map(fn (Product $product) => self::product($product, $settings, $locale))->values()->all(),
         ];
     }
@@ -128,8 +119,7 @@ class ApiTransformer
         $closure = self::pair($product, 'closure', $settings, $locale);
         $strap = self::pair($product, 'strap', $settings, $locale);
         $care = self::pair($product, 'care', $settings, $locale);
-        $category = $product->category ? self::pair($product->category, 'name', $settings, $locale) : self::emptyPair($locale);
-        $collection = $product->collection ? self::pair($product->collection, 'title', $settings, $locale) : self::emptyPair($locale);
+        $category = $product->category?->is_active ? self::pair($product->category, 'name', $settings, $locale) : self::emptyPair($locale);
         $images = $product->images->map(fn (ProductImage $image) => ApiImage::url($image->image_path))->filter()->values();
 
         return [
@@ -147,9 +137,6 @@ class ApiTransformer
             'price' => (float) $product->price,
             'compareAtPrice' => $product->compare_at_price === null ? null : (float) $product->compare_at_price,
             'currency' => $product->currency,
-            'collectionId' => $product->collection_id ? (string) $product->collection_id : null,
-            'collectionSlug' => $product->collection?->slug,
-            'collectionTitle' => $collection['current']['value'],
             // Catalog imports may not include categories. Keep the public API
             // string-shaped so storefront filters never receive a null value.
             'category' => $category['en']['value'] ?? '',
@@ -177,30 +164,6 @@ class ApiTransformer
             'variants' => $product->variants->take(1)->where('is_active', true)->map(fn (ProductVariant $variant) => self::variant($variant, $settings, $locale))->values()->all(),
             'seoTitle' => self::pair($product, 'seo_title', $settings, $locale)['current']['value'],
             'metaDescription' => self::pair($product, 'meta_description', $settings, $locale)['current']['value'],
-            'contentLocale' => $description['current']['locale'],
-            'direction' => LocalizedContent::direction($description['current']['locale']),
-        ];
-    }
-
-    /** @return array<string, mixed> */
-    public static function collection(Collection $collection, SiteSetting $settings, string $locale): array
-    {
-        $title = self::pair($collection, 'title', $settings, $locale);
-        $description = self::pair($collection, 'description', $settings, $locale);
-
-        return [
-            'id' => (string) $collection->id,
-            'slug' => $collection->slug,
-            'title' => $title['en']['value'],
-            'titleAr' => $title['ar']['value'],
-            // Collection descriptions are entered through a rich-text editor,
-            // while all storefront collection views render a short summary.
-            // Sending plain text avoids exposing editor markup such as <p></p>.
-            'description' => self::plainText($description['en']['value']),
-            'descriptionAr' => self::plainText($description['ar']['value']),
-            'image' => ApiImage::url($collection->cover_image_path),
-            'itemCount' => (int) ($collection->products_count ?? $collection->products()->where('is_active', true)->count()),
-            'featured' => $collection->is_featured,
             'contentLocale' => $description['current']['locale'],
             'direction' => LocalizedContent::direction($description['current']['locale']),
         ];

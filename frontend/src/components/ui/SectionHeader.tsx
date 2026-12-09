@@ -32,7 +32,7 @@ export function SectionHeader({
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="inline-block text-[11px] tracking-[0.25em] uppercase font-semibold text-[var(--accent-gold)] mb-3 px-3 py-1 bg-[var(--bg-secondary)] rounded-none border border-[var(--accent-sand)]"
+          className="inline-block text-[11px] tracking-[0.2em] uppercase font-bold text-[var(--brand-primary)] mb-3 px-3.5 py-1 bg-[var(--brand-mint)]/60 rounded-full border border-[var(--border-subtle)]"
         >
           {tag}
         </motion.span>
@@ -42,7 +42,7 @@ export function SectionHeader({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6, delay: 0.15 }}
-        className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif text-[var(--text-primary)] tracking-tight leading-tight mb-4"
+        className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--brand-primary)] tracking-tight leading-tight mb-4"
       >
         {title}
       </motion.h2>
@@ -62,7 +62,7 @@ export function SectionHeader({
         whileInView={{ width: 64, opacity: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8, delay: 0.35, ease: "easeOut" }}
-        className={`h-[2px] bg-[var(--accent-gold-medium)] mt-5 ${
+        className={`h-[3px] bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-secondary)] rounded-full mt-5 ${
           centered ? "mx-auto" : ""
         }`}
       />

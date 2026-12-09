@@ -65,8 +65,8 @@ class SiteSetting extends Model
     public static function current(): self
     {
         return static::query()->firstOrCreate([], [
-            'brand_name_ar' => 'غزال',
-            'brand_name_en' => 'Gazelle',
+            'brand_name_ar' => 'لؤطة هوم',
+            'brand_name_en' => 'Lota Home',
             'default_locale' => 'ar',
             'address' => 'Egypt , Alexandria, Egypt, 21524',
             'free_shipping_enabled' => true,

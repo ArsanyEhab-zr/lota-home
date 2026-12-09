@@ -8,6 +8,10 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call(GazelleSeeder::class);
+        $this->call([
+            AdminUserSeeder::class,
+            LotaHomeSeeder::class,
+            LotaRealDataSeeder::class,
+        ]);
     }
 }

@@ -66,11 +66,11 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
     <button
       onClick={toggleLanguage}
       disabled={isPending}
-      className={`inline-flex items-center gap-1.5 border border-[var(--border-strong)]/15 px-3 py-1.5 text-xs font-medium uppercase tracking-wider text-[var(--text-primary)] transition-all duration-200 hover:border-[var(--accent-gold-deep)] hover:text-[var(--accent-gold)] disabled:pointer-events-none disabled:opacity-60 ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-all duration-200 hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] hover:bg-[var(--color-secondary-mint)]/30 disabled:pointer-events-none disabled:opacity-60 cursor-pointer ${className}`}
       title={nextLanguageLabel}
       aria-label={nextLanguageLabel}
     >
-      <RiGlobalLine className="h-3.5 w-3.5 text-[var(--accent-gold)]" />
+      <RiGlobalLine className="h-3.5 w-3.5 text-[var(--brand-secondary)]" />
       <span>{nextLanguageLabel}</span>
     </button>
   );

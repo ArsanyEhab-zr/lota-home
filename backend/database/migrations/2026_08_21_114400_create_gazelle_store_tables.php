@@ -79,27 +79,8 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        Schema::create('collections', function (Blueprint $table) {
-            $table->id();
-            $table->string('slug')->unique();
-            $table->string('title_ar')->nullable();
-            $table->string('title_en')->nullable();
-            $table->text('description_ar')->nullable();
-            $table->text('description_en')->nullable();
-            $table->string('cover_image_path')->nullable();
-            $table->boolean('is_featured')->default(false);
-            $table->boolean('is_active')->default(true);
-            $table->unsignedSmallInteger('sort_order')->default(0);
-            $table->string('seo_title_ar')->nullable();
-            $table->string('seo_title_en')->nullable();
-            $table->text('meta_description_ar')->nullable();
-            $table->text('meta_description_en')->nullable();
-            $table->timestamps();
-        });
-
         Schema::create('products', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('collection_id')->nullable()->constrained()->nullOnDelete();
             $table->foreignId('category_id')->nullable()->constrained()->nullOnDelete();
             $table->string('slug')->unique();
             $table->string('title_ar')->nullable();
@@ -316,7 +297,6 @@ return new class extends Migration
         Schema::dropIfExists('product_variants');
         Schema::dropIfExists('product_images');
         Schema::dropIfExists('products');
-        Schema::dropIfExists('collections');
         Schema::dropIfExists('categories');
         Schema::dropIfExists('page_seos');
         Schema::dropIfExists('social_links');

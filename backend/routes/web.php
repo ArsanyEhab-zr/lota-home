@@ -6,6 +6,6 @@ use Illuminate\Support\Facades\Route;
 Route::get('/admin/locale/{locale}', AdminLocaleController::class)->name('admin.locale');
 
 Route::get('/', fn () => response()->json([
-    'name' => 'Gazelle API',
+    'name' => 'لؤطة هوم API',
     'api' => url('/api/health'),
 ]));

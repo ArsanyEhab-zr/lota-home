@@ -21,9 +21,8 @@ function ProductsPageLoading() {
 function ProductsPageContent() {
   const t = useTranslations("products");
   const searchParams = useSearchParams();
-  const collection = searchParams.get("collection") || undefined;
   const category = searchParams.get("category") || undefined;
-  const { data, isLoading } = useProducts({ collection, category });
+  const { data, isLoading } = useProducts({ category });
 
   return (
     <div className="min-h-screen bg-[var(--bg-primary)] py-12 sm:py-16">
@@ -37,7 +36,7 @@ function ProductsPageContent() {
         {isLoading ? (
           <ProductGridSkeleton count={6} />
         ) : data ? (
-          <ProductGrid products={data.data} initialCollection={collection} />
+          <ProductGrid products={data.data} />
         ) : null}
       </div>
     </div>

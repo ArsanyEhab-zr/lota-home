@@ -13,14 +13,14 @@ final class PolicyContentDefaults
                 'eyebrow_en' => 'Legal & Privacy',
                 'title_ar' => 'سياسة الخصوصية',
                 'title_en' => 'Privacy Policy',
-                'intro_ar' => 'توضح هذه السياسة كيفية تعامل Gazelle مع بياناتكِ الشخصية عند تصفح الموقع أو التواصل معنا أو إتمام طلب.',
-                'intro_en' => 'This Privacy Policy explains how Gazelle handles personal information when you browse our website, contact us, or place an order.',
+                'intro_ar' => 'توضح هذه السياسة كيفية تعامل لؤطة هوم مع بياناتك الشخصية عند تصفح الموقع أو التواصل معنا أو إتمام طلب.',
+                'intro_en' => 'This Privacy Policy explains how Lota Home handles personal information when you browse our website, contact us, or place an order.',
                 'last_updated_at' => '2026-09-02',
                 'sections_ar' => [
                     [
                         'title' => '1. نطاق هذه السياسة',
                         'paragraphs' => [
-                            'تنطبق هذه السياسة على المعلومات التي يتم جمعها عبر موقع Gazelle ووسائل خدمة العملاء المرتبطة به عند استخدامكِ للخدمات أو تقديم طلب.',
+                            'تنطبق هذه السياسة على المعلومات التي يتم جمعها عبر موقع لؤطة هوم ووسائل خدمة العملاء المرتبطة به عند استخدامك للخدمات أو تقديم طلب.',
                             'لا تغطي هذه السياسة ممارسات المواقع أو الخدمات الخارجية، بما فيها مزودو الدفع، إذ تحكمها سياساتهم الخاصة.',
                         ],
                     ],
@@ -86,7 +86,16 @@ final class PolicyContentDefaults
                     [
                         'title' => '1. Scope of this policy',
                         'paragraphs' => [
-                            'This policy applies to information collected through the Gazelle website and its related customer-service channels when you use our services or place an order.',
+                            'This policy applies to information collected through the Lota Home website and its related customer-service channels when you use our services or place an order.',
+                            'It does not cover the practices of third-party websites or services, including payment providers, which are governed by their own policies.',
+                        ],
+                    ],
+                ],
+                'sections_en' => [
+                    [
+                        'title' => '1. Scope of this policy',
+                        'paragraphs' => [
+                            'This policy applies to information collected through the Lota Home website and its related customer-service channels when you use our services or place an order.',
                             'It does not cover the practices of third-party websites or services, including payment providers, which are governed by their own policies.',
                         ],
                     ],
@@ -155,8 +164,8 @@ final class PolicyContentDefaults
                 'eyebrow_en' => 'Orders & Delivery',
                 'title_ar' => 'سياسة الشحن والتوصيل',
                 'title_en' => 'Delivery & Shipping Policy',
-                'intro_ar' => 'توضح هذه السياسة كيفية ترتيب توصيل الطلبات المقدمة عبر Gazelle وما يمكنكِ توقعه قبل وصول طلبكِ إليكِ.',
-                'intro_en' => 'This policy explains how delivery is arranged for orders placed through Gazelle and what you can expect before your order reaches you.',
+                'intro_ar' => 'توضح هذه السياسة كيفية ترتيب توصيل الطلبات المقدمة عبر لؤطة هوم وما يمكنك توقعه قبل وصول طلبك إليك.',
+                'intro_en' => 'This policy explains how delivery is arranged for orders placed through Lota Home and what you can expect before your order reaches you.',
                 'last_updated_at' => '2026-09-02',
                 'sections_ar' => [
                     [

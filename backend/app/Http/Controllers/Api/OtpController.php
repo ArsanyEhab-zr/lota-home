@@ -73,7 +73,7 @@ class OtpController extends Controller
             'success' => true,
             'message' => 'Phone verified successfully.',
             'phone' => $phone,
-            'sessionToken' => 'gazelle-guest-'.Str::random(40),
+            'sessionToken' => 'lota-guest-'.Str::random(40),
             'orders' => $orders->map(fn (Order $order) => ApiTransformer::order($order))->values(),
             'addresses' => $addresses->map(fn (Address $address) => ApiTransformer::address($address))->values(),
         ]);

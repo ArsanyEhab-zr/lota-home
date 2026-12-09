@@ -2,15 +2,44 @@
 
 namespace Tests\Feature;
 
+use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductImage;
 use App\Models\ProductVariant;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 class ProductCatalogTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_catalog_schema_and_api_use_categories_only(): void
+    {
+        $this->assertFalse(Schema::hasTable('collections'));
+        $this->assertFalse(Schema::hasColumn('products', 'collection_id'));
+
+        $category = Category::query()->create([
+            'slug' => 'cookware', 'name_ar' => 'أواني الطهي', 'name_en' => 'Cookware',
+        ]);
+        $product = Product::query()->create([
+            'slug' => 'cooking-pot', 'title_en' => 'Cooking pot', 'price' => 500,
+            'category_id' => $category->id,
+        ]);
+        $related = Product::query()->create([
+            'slug' => 'frying-pan', 'title_en' => 'Frying pan', 'price' => 400,
+            'category_id' => $category->id,
+        ]);
+        Product::query()->create(['slug' => 'unrelated', 'price' => 100]);
+
+        $this->getJson('/api/products?category=cookware')->assertOk()->assertJsonCount(2, 'data');
+        $response = $this->getJson('/api/products/'.$product->slug)->assertOk();
+        $response->assertJsonCount(1, 'related')->assertJsonPath('related.0.id', (string) $related->id);
+        $this->assertArrayNotHasKey('collectionId', $response->json('data'));
+        $home = $this->getJson('/api/home')->assertOk();
+        $this->assertArrayNotHasKey('collections', $home->json('data'));
+        $this->getJson('/api/collections')->assertNotFound();
+    }
 
     public function test_catalog_uses_the_first_product_image_and_only_the_first_color(): void
     {

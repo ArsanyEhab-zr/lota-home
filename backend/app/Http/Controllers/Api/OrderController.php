@@ -67,8 +67,8 @@ class OrderController extends Controller
             'deliveryAddress.details' => ['nullable', 'string', 'max:2000'],
             'deliveryAddress.isDefault' => ['nullable', 'boolean'],
             'items' => ['required', 'array', 'min:1', 'max:20'],
-            'items.*.productId' => ['required'],
-            'items.*.variantId' => ['required'],
+            'items.*.productId' => ['required', 'integer', 'min:1'],
+            'items.*.variantId' => ['required', 'integer', 'min:1', 'distinct'],
             'items.*.quantity' => ['required', 'integer', 'min:1', 'max:10'],
             'paymentMethod' => ['required', 'in:card,cod,wallet'],
             'orderNotes' => ['nullable', 'string', 'max:2000'],
@@ -192,7 +192,7 @@ class OrderController extends Controller
                     'order_id' => $order->id,
                     'product_id' => $product->id,
                     'product_variant_id' => $variant->id,
-                    'product_title' => $product->title_en ?: $product->title_ar ?: 'Gazelle Product',
+                    'product_title' => $product->title_en ?: $product->title_ar ?: 'Lota Home Product',
                     'product_title_ar' => $product->title_ar ?: $product->title_en,
                     'variant_name' => $variant->color_en ?: $variant->color_ar ?: $variant->name_en ?: $variant->name_ar ?: 'Standard',
                     'variant_name_ar' => $variant->color_ar ?: $variant->color_en ?: $variant->name_ar ?: $variant->name_en,
@@ -216,8 +216,8 @@ class OrderController extends Controller
                 'order_id' => $order->id,
                 'status' => 'Pending',
                 'occurred_at' => now(),
-                'note_en' => 'Order received through the Gazelle online boutique.',
-                'note_ar' => 'تم استلام طلبك بنجاح عبر متجر غزال الإلكتروني.',
+                'note_en' => 'Order received through the Lota Home online boutique.',
+                'note_ar' => 'تم استلام طلبك بنجاح عبر متجر لؤطة هوم الإلكتروني.',
             ]);
 
             if (! $isOnlinePayment) {
@@ -284,10 +284,10 @@ class OrderController extends Controller
     {
         $orderNumber = strtoupper(trim($orderNumber));
 
-        // GZL- plus seven randomly generated base-36 characters is the only
-        // public identifier accepted here. Rejecting numeric ids prevents
+        // LTA- (or legacy GZL-) plus seven randomly generated base-36 characters
+        // is the public identifier accepted here. Rejecting numeric ids prevents
         // enumeration of orders through the guest-facing API.
-        abort_unless(preg_match('/\AGZL-[A-Z0-9]{7}\z/', $orderNumber) === 1, 404);
+        abort_unless(preg_match('/\A(LTA|GZL)-[A-Z0-9]{7}\z/', $orderNumber) === 1, 404);
 
         $order = Order::query()
             ->where('order_number', $orderNumber)
@@ -351,7 +351,7 @@ class OrderController extends Controller
     private static function orderNumber(): string
     {
         do {
-            $number = 'GZL-'.Str::upper(Str::random(7));
+            $number = 'LTA-'.Str::upper(Str::random(7));
         } while (Order::query()->where('order_number', $number)->exists());
 
         return $number;

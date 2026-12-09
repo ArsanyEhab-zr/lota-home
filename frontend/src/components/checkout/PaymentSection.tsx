@@ -62,16 +62,15 @@ export function PaymentSection({ value, onChange }: PaymentSectionProps) {
 
   if (isLoading) {
     return (
-      <div className="space-y-5" aria-busy="true">
-        <h3 className="flex items-center gap-2 font-serif text-base font-bold text-[var(--text-primary)] sm:text-lg">
-          <RiBankCardLine className="h-5 w-5 text-[var(--accent-gold)]" />
+      <div className="space-y-4" aria-busy="true">
+        <h3 className="flex items-center gap-2 font-sans text-base font-bold text-[var(--brand-primary)] sm:text-lg">
+          <RiBankCardLine className="h-5 w-5 text-[var(--brand-secondary)]" />
           <span>{t("paymentMethod")}</span>
         </h3>
         <div className="space-y-3" role="status">
           <p className="text-xs text-[var(--text-muted)]">{t("loadingPaymentMethods")}</p>
-          <div className="h-24 animate-pulse border border-[var(--accent-sand)] bg-[var(--bg-primary)]" />
-          <div className="h-24 animate-pulse border border-[var(--accent-sand)] bg-[var(--bg-primary)]" />
-          <div className="h-24 animate-pulse border border-[var(--accent-sand)] bg-[var(--bg-primary)]" />
+          <div className="h-20 animate-pulse rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]" />
+          <div className="h-20 animate-pulse rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]" />
         </div>
       </div>
     );
@@ -80,21 +79,21 @@ export function PaymentSection({ value, onChange }: PaymentSectionProps) {
   const hasAvailableMethod = methods.some(isAvailableForCheckout);
 
   return (
-    <div className="space-y-5">
-      <div className="flex items-center justify-between border-b border-[var(--accent-sand)] pb-3">
-        <h3 className="flex items-center gap-2 font-serif text-base font-bold text-[var(--text-primary)] sm:text-lg">
-          <RiBankCardLine className="h-5 w-5 text-[var(--accent-gold)]" />
+    <div className="space-y-4">
+      <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3.5">
+        <h3 className="flex items-center gap-2 font-sans text-base font-bold text-[var(--brand-primary)] sm:text-lg">
+          <RiBankCardLine className="h-5 w-5 text-[var(--brand-secondary)]" />
           <span>{t("paymentMethod")}</span>
         </h3>
-        <span className="flex items-center gap-1 text-[11px] font-semibold text-[var(--accent-gold)]">
-          <RiShieldCheckLine className="h-4 w-4" />
+        <span className="flex items-center gap-1 text-[11px] font-bold text-[var(--brand-secondary)] bg-[var(--color-secondary-mint)] px-2.5 py-0.5 rounded-full border border-[var(--brand-secondary)]/20">
+          <RiShieldCheckLine className="h-3.5 w-3.5" />
           <span>{isAr ? "دفع آمن 100%" : "100% Secure"}</span>
         </span>
       </div>
 
       {!hasAvailableMethod && (
         <p
-          className="border border-[var(--accent-sand)] bg-[var(--bg-primary)] p-4 text-xs text-[var(--text-secondary)]"
+          className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4 text-xs text-[var(--text-secondary)]"
           role="status"
         >
           {t("paymentMethodsUnavailable")}
@@ -114,10 +113,10 @@ export function PaymentSection({ value, onChange }: PaymentSectionProps) {
               disabled={!isAvailable}
               onClick={() => isAvailable && onChange(method.id)}
               aria-pressed={isSelected}
-              className={`w-full border p-4 text-start transition-all sm:p-5 ${
+              className={`w-full rounded-2xl border p-4 text-start transition-all sm:p-5 shadow-2xs ${
                 isSelected
-                  ? "border-[var(--accent-gold)] bg-[var(--bg-primary)] shadow-sm ring-1 ring-[var(--accent-gold)]"
-                  : "border-[var(--accent-sand)] bg-[var(--bg-primary)] hover:border-[var(--accent-gold)]/60"
+                  ? "border-[var(--brand-primary)] bg-[var(--color-primary-subtle)]/40 shadow-xs ring-1 ring-[var(--brand-primary)]/30"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-[var(--brand-secondary)] hover:bg-[var(--bg-secondary)]/50"
               } ${
                 isAvailable
                   ? "cursor-pointer"
@@ -127,33 +126,33 @@ export function PaymentSection({ value, onChange }: PaymentSectionProps) {
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3.5">
                   <div
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center border transition-colors ${
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-colors ${
                       isSelected
-                        ? "border-[var(--accent-gold)] bg-[var(--bg-dark)] text-[var(--accent-gold)]"
-                        : "border-[var(--accent-sand)] bg-[var(--bg-card)] text-[var(--text-muted)]"
+                        ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white shadow-2xs"
+                        : "border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--brand-secondary)]"
                     }`}
                   >
                     <Icon className="h-5 w-5" />
                   </div>
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h4 className="font-serif text-sm font-bold text-[var(--text-primary)]">
+                      <h4 className="font-sans text-sm font-bold text-[var(--brand-primary)]">
                         {method.name}
                       </h4>
                       {!isAvailable && (
-                        <span className="inline-flex items-center gap-1 border border-[var(--border-strong)] bg-[var(--bg-card)] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                        <span className="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--text-muted)]">
                           <RiLockLine className="h-3 w-3" />
                           {t("paymentOptionUnavailable")}
                         </span>
                       )}
                       {method.id === "card" && isAvailable && (
-                        <span className="inline-flex items-center rounded border border-[var(--accent-sand)] bg-[var(--bg-secondary)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-secondary)]">
+                        <span className="inline-flex items-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-secondary)]">
                           Visa • Mastercard • Meeza
                         </span>
                       )}
                       {method.id === "wallet" && isAvailable && (
-                        <span className="inline-flex items-center rounded border border-[var(--accent-sand)] bg-[var(--bg-secondary)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-secondary)]">
-                          {isAr ? "فودافون كاش • إنستاباي • محافظ" : "Vodafone Cash • InstaPay"}
+                        <span className="inline-flex items-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-secondary)]">
+                          {isAr ? "فودافون كاش • إنستاباي • محافظ ذكية" : "Vodafone Cash • InstaPay"}
                         </span>
                       )}
                     </div>
@@ -166,17 +165,13 @@ export function PaymentSection({ value, onChange }: PaymentSectionProps) {
                 </div>
 
                 <div
-                  className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                  className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-all ${
                     isSelected
-                      ? "border-[var(--accent-gold)] bg-[var(--accent-gold)] text-[var(--bg-dark)]"
-                      : "border-[var(--accent-sand)] bg-[var(--bg-card)] text-transparent"
+                      ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white shadow-2xs"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-transparent"
                   }`}
                 >
-                  {isSelected ? (
-                    <RiCheckLine className="h-3.5 w-3.5 font-bold" />
-                  ) : (
-                    <span className="h-2 w-2 rounded-full" />
-                  )}
+                  {isSelected && <RiCheckLine className="h-3.5 w-3.5 font-bold" />}
                 </div>
               </div>
             </button>

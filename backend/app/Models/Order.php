@@ -54,22 +54,27 @@ class Order extends Model
 
     public function deductStockIfNeeded(): void
     {
-        $currentOrder = self::query()->whereKey($this->id)->lockForUpdate()->first();
-        if (! $currentOrder || $currentOrder->stock_deducted_at !== null || $currentOrder->status === 'Cancelled') {
-            return;
-        }
-
-        foreach ($currentOrder->items as $item) {
-            if ($item->product_variant_id !== null) {
-                $variant = ProductVariant::query()->whereKey($item->product_variant_id)->lockForUpdate()->first();
-                if ($variant) {
-                    $variant->decrement('stock', $item->quantity);
-                }
+        DB::transaction(function (): void {
+            $currentOrder = self::query()->whereKey($this->id)->lockForUpdate()->first();
+            if (! $currentOrder || $currentOrder->stock_deducted_at !== null || $currentOrder->status === 'Cancelled') {
+                return;
             }
-        }
 
-        DB::table('orders')->where('id', $this->id)->update(['stock_deducted_at' => now()]);
-        $this->stock_deducted_at = now();
+            $quantities = $currentOrder->items->groupBy('product_variant_id')
+                ->map(fn ($items): int => $items->sum('quantity'));
+            foreach ($quantities->sortKeys() as $variantId => $quantity) {
+                $variant = ProductVariant::query()->whereKey($variantId)->lockForUpdate()->first();
+                if (! $variant || $variant->stock < $quantity) {
+                    throw ValidationException::withMessages([
+                        'items' => 'The requested quantity is no longer available.',
+                    ]);
+                }
+                $variant->decrement('stock', $quantity);
+            }
+
+            DB::table('orders')->where('id', $this->id)->update(['stock_deducted_at' => now()]);
+            $this->stock_deducted_at = now();
+        });
     }
 
     protected static function booted(): void

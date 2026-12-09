@@ -11,15 +11,38 @@ export interface ApiRequestOptions extends Omit<RequestInit, "headers"> {
   params?: ApiQueryParams;
 }
 
-const DEFAULT_API_URL = "http://localhost:8000/api";
-
 /**
- * The public API URL is intentionally the only base URL used by the storefront.
- * It already includes Laravel's `/api` prefix.
+ * The public API URL is strictly loaded from process.env.NEXT_PUBLIC_API_URL
+ * without hardcoded host fallbacks.
  */
 export const API_BASE_URL = (
-  process.env.NEXT_PUBLIC_API_URL || DEFAULT_API_URL
+  process.env.NEXT_PUBLIC_API_URL || ""
 ).replace(/\/+$/, "");
+
+/**
+ * Retrieve the CSRF token cookie set by Laravel Sanctum if running in the browser.
+ */
+function getXsrfToken(): string | null {
+  if (typeof document === "undefined") return null;
+  const match = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/);
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
+/**
+ * Initialize Sanctum CSRF cookie for stateful authentication requests.
+ */
+export async function getCsrfCookie(): Promise<void> {
+  const backendBase = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/api\/?$/, "");
+  if (!backendBase) return;
+  try {
+    await fetch(`${backendBase}/sanctum/csrf-cookie`, {
+      credentials: "include",
+      headers: { Accept: "application/json" },
+    });
+  } catch {
+    // Graceful fallback if backend is offline or CSRF cookie is disabled
+  }
+}
 
 export class ApiError extends Error {
   readonly status?: number;
@@ -63,7 +86,13 @@ export function buildApiUrl(
   { locale, params }: Pick<ApiRequestOptions, "locale" | "params"> = {}
 ): string {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  const url = new URL(`${API_BASE_URL}${normalizedPath}`);
+  const base = API_BASE_URL || "/api";
+  const url = base.startsWith("http")
+    ? new URL(`${base}${normalizedPath}`)
+    : new URL(
+        `${base}${normalizedPath}`,
+        typeof window !== "undefined" ? window.location.origin : "http://localhost:3000"
+      );
 
   Object.entries(params ?? {}).forEach(([key, value]) => {
     if (value !== undefined && value !== null && value !== "") {
@@ -111,11 +140,18 @@ async function request<T>(path: string, options: ApiRequestOptions = {}): Promis
     headers.set("Accept", "application/json");
   }
 
+  const xsrfToken = getXsrfToken();
+  if (xsrfToken && !headers.has("X-XSRF-TOKEN")) {
+    headers.set("X-XSRF-TOKEN", xsrfToken);
+  }
+
   let response: Response;
 
   try {
     response = await fetch(buildApiUrl(path, { locale, params }), {
+      credentials: requestInit.credentials ?? "include",
       ...requestInit,
+      cache: "no-store",
       headers,
     });
   } catch (cause) {

@@ -52,10 +52,4 @@ return [
         'ca_bundle' => env('META_CA_BUNDLE'),
     ],
 
-    'firebase' => [
-        'project_id' => env('FIREBASE_PROJECT_ID'),
-        'server_key' => env('FIREBASE_SERVER_KEY'),
-        'credentials' => env('FIREBASE_CREDENTIALS'),
-    ],
-
 ];

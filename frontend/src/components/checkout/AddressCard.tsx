@@ -33,11 +33,11 @@ export function AddressCard({
   const getLabelIcon = () => {
     switch (address.label) {
       case "Home":
-        return <RiHome5Line className="w-4 h-4 text-[var(--accent-gold)]" />;
+        return <RiHome5Line className="w-4 h-4 text-[var(--brand-primary)]" />;
       case "Work":
-        return <RiBriefcaseLine className="w-4 h-4 text-[var(--accent-gold)]" />;
+        return <RiBriefcaseLine className="w-4 h-4 text-[var(--brand-primary)]" />;
       default:
-        return <RiMapPinLine className="w-4 h-4 text-[var(--accent-gold)]" />;
+        return <RiMapPinLine className="w-4 h-4 text-[var(--brand-primary)]" />;
     }
   };
 
@@ -55,10 +55,10 @@ export function AddressCard({
   return (
     <div
       onClick={onSelect}
-      className={`relative p-5 border transition-all cursor-pointer bg-[var(--bg-card)] flex flex-col justify-between ${
+      className={`relative p-5 rounded-2xl border transition-all cursor-pointer bg-[var(--bg-card)] flex flex-col justify-between shadow-2xs ${
         isSelected
-          ? "border-[var(--border-strong)] ring-1 ring-[var(--border-strong)] bg-[var(--bg-primary)] shadow-sm"
-          : "border-[var(--accent-sand)] hover:border-[var(--accent-gold-deep)]"
+          ? "border-[var(--brand-primary)] ring-2 ring-[var(--brand-primary)]/25 bg-[var(--color-primary-subtle)]/40 shadow-xs"
+          : "border-[var(--border-subtle)] hover:border-[var(--brand-secondary)] hover:bg-[var(--bg-secondary)]/50"
       }`}
     >
       <div>
@@ -66,16 +66,16 @@ export function AddressCard({
         <div className="flex items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-2">
             {getLabelIcon()}
-            <span className="font-serif text-xs uppercase tracking-wider font-bold text-[var(--text-primary)]">
+            <span className="font-sans text-xs uppercase tracking-wider font-bold text-[var(--brand-primary)]">
               {getLabelText()}
             </span>
           </div>
 
           <div
-            className={`w-5 h-5 rounded-full flex items-center justify-center border transition-colors ${
+            className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
               isSelected
-                ? "bg-[var(--bg-dark)] border-[var(--border-strong)] text-[var(--text-light)]"
-                : "border-[var(--accent-sand)] bg-[var(--bg-card)]"
+                ? "bg-[var(--brand-primary)] border-[var(--brand-primary)] text-white shadow-2xs"
+                : "border-[var(--border-subtle)] bg-[var(--bg-secondary)]"
             }`}
           >
             {isSelected && <RiCheckLine className="w-3.5 h-3.5" />}
@@ -84,14 +84,14 @@ export function AddressCard({
 
         {/* Address Body */}
         <div className="space-y-1 text-xs text-[var(--text-secondary)] leading-relaxed">
-          <p className="font-semibold text-sm text-[var(--text-primary)]">{address.fullName}</p>
-          <p className="text-[var(--text-muted)]" dir="ltr">{address.phone}</p>
+          <p className="font-bold text-sm text-[var(--brand-primary)] font-sans">{address.fullName}</p>
+          <p className="text-[var(--text-muted)] font-medium" dir="ltr">{address.phone}</p>
           <p>
             {address.street}
             {address.building ? `، مبنى ${address.building}` : ""}
             {address.floorApartment ? `، شقة ${address.floorApartment}` : ""}
           </p>
-          <p className="font-medium text-[var(--text-primary)]">
+          <p className="font-semibold text-[var(--brand-primary)]">
             {address.area ? `${address.area}، ` : ""}
             {address.city}
           </p>
@@ -104,10 +104,10 @@ export function AddressCard({
       </div>
 
       {/* Actions */}
-      <div className="mt-4 pt-3 border-t border-[var(--accent-sand)]/60 flex items-center justify-between text-xs">
+      <div className="mt-4 pt-3 border-t border-[var(--border-subtle)]/70 flex items-center justify-between text-xs">
         <span
-          className={`text-[10px] uppercase tracking-wider font-semibold ${
-            isSelected ? "text-[var(--accent-gold)]" : "text-transparent"
+          className={`text-[10px] uppercase tracking-wider font-bold ${
+            isSelected ? "text-[var(--brand-primary)]" : "text-transparent"
           }`}
         >
           {isSelected ? t("selected") : ""}
@@ -121,7 +121,7 @@ export function AddressCard({
                 e.stopPropagation();
                 onEdit();
               }}
-              className="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-1"
+              className="text-[var(--text-muted)] hover:text-[var(--brand-primary)] p-1 transition-colors cursor-pointer"
               title={tc("edit")}
             >
               <RiEditLine className="w-4 h-4" />
@@ -136,7 +136,7 @@ export function AddressCard({
                   onDelete();
                 }
               }}
-              className="text-[var(--text-muted)] hover:text-red-300 p-1"
+              className="text-[var(--text-muted)] hover:text-red-500 p-1 transition-colors cursor-pointer"
               title={tc("delete")}
             >
               <RiDeleteBin6Line className="w-4 h-4" />

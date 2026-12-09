@@ -9,6 +9,7 @@ import {
   RiCloseLine,
   RiFilter3Line,
   RiSearchLine,
+  RiShoppingBag3Line,
 } from "react-icons/ri";
 
 import { StaggerContainer, StaggerItem, FadeIn } from "@/components/ui/AnimatedReveal";
@@ -16,10 +17,9 @@ import { StaggerContainer, StaggerItem, FadeIn } from "@/components/ui/AnimatedR
 interface ProductGridProps {
   products: Product[];
   initialCategory?: string | null;
-  initialCollection?: string;
 }
 
-const RETURN_POSITION_KEY = "gazelle-products-return-position";
+const RETURN_POSITION_KEY = "lota-products-return-position";
 
 interface ReturnPosition {
   url: string;
@@ -43,7 +43,6 @@ function normalizeCategory(value: string | null | undefined): string {
 export function ProductGrid({
   products,
   initialCategory = "all",
-  initialCollection,
 }: ProductGridProps) {
   const t = useTranslations("products");
   const tc = useTranslations("common");
@@ -63,12 +62,18 @@ export function ProductGrid({
       if (!stored) return;
 
       const position = JSON.parse(stored) as ReturnPosition;
-      if (!position ||
-          position.url !== window.location.pathname + window.location.search ||
-          !Number.isFinite(position.scrollY) || position.scrollY < 0 ||
-          !Number.isFinite(position.savedAt) || Date.now() - position.savedAt > 30 * 60 * 1000 ||
-          typeof position.category !== "string" || typeof position.search !== "string" ||
-          typeof position.sort !== "string") return;
+      if (
+        !position ||
+        position.url !== window.location.pathname + window.location.search ||
+        !Number.isFinite(position.scrollY) ||
+        position.scrollY < 0 ||
+        !Number.isFinite(position.savedAt) ||
+        Date.now() - position.savedAt > 30 * 60 * 1000 ||
+        typeof position.category !== "string" ||
+        typeof position.search !== "string" ||
+        typeof position.sort !== "string"
+      )
+        return;
 
       const frame = requestAnimationFrame(() => {
         setSelectedCategory(position.category);
@@ -100,14 +105,17 @@ export function ProductGrid({
 
   const rememberPosition = () => {
     try {
-      sessionStorage.setItem(RETURN_POSITION_KEY, JSON.stringify({
-        url: window.location.pathname + window.location.search,
-        scrollY: window.scrollY,
-        category: selectedCategory,
-        search: searchQuery,
-        sort: sortBy,
-        savedAt: Date.now(),
-      } satisfies ReturnPosition));
+      sessionStorage.setItem(
+        RETURN_POSITION_KEY,
+        JSON.stringify({
+          url: window.location.pathname + window.location.search,
+          scrollY: window.scrollY,
+          category: selectedCategory,
+          search: searchQuery,
+          sort: sortBy,
+          savedAt: Date.now(),
+        } satisfies ReturnPosition)
+      );
     } catch {
       // Storage may be disabled; browser history can still restore scroll.
     }
@@ -144,10 +152,6 @@ export function ProductGrid({
           return false;
         }
 
-        // Collection filter if set
-        if (initialCollection && p.collectionSlug !== initialCollection) {
-          return false;
-        }
 
         // Search query
         if (searchQuery.trim()) {
@@ -166,7 +170,7 @@ export function ProductGrid({
         if (sortBy === "newest") return (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0);
         return 0;
       });
-  }, [products, activeCategory, initialCollection, searchQuery, sortBy, isRtl]);
+  }, [products, activeCategory, searchQuery, sortBy, isRtl]);
 
   const clearAllFilters = () => {
     setSelectedCategory("all");
@@ -175,23 +179,26 @@ export function ProductGrid({
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       {/* Search, Filter & Sort Controls Bar */}
-      <FadeIn duration={0.5} className="p-4 sm:p-6 bg-[var(--bg-card)] border border-[var(--accent-sand)] shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+      <FadeIn
+        duration={0.4}
+        className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-4 sm:p-5 shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4"
+      >
         {/* Search Input */}
         <div className="relative flex-1 max-w-md">
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={tc("search")}
-            className="w-full ps-10 pe-4 py-2.5 bg-[var(--bg-primary)] border border-[var(--accent-sand)] text-xs text-[var(--text-primary)] focus:border-[var(--accent-gold)] focus:outline-hidden transition-colors"
+            placeholder={isRtl ? "ابحث عن أدوات منزلية، أجهزة، ديكور..." : tc("search")}
+            className="w-full ps-10 pe-9 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-xs font-medium text-[var(--brand-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand-primary)] focus:outline-hidden transition-all shadow-2xs"
           />
-          <RiSearchLine className="absolute start-3 top-3 w-4 h-4 text-[var(--text-muted)]" />
+          <RiSearchLine className="absolute start-3.5 top-3 w-4 h-4 text-[var(--brand-secondary)]" />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery("")}
-              className="absolute end-3 top-3 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+              className="absolute end-3 top-3 text-[var(--text-muted)] hover:text-[var(--brand-primary)] cursor-pointer"
             >
               <RiCloseLine className="w-4 h-4" />
             </button>
@@ -202,12 +209,12 @@ export function ProductGrid({
         <div className="flex flex-wrap items-center gap-3">
           {/* Category Filter */}
           <div className="flex items-center gap-2">
-            <RiFilter3Line className="w-4 h-4 text-[var(--accent-gold)] shrink-0" />
+            <RiFilter3Line className="w-4 h-4 text-[var(--brand-secondary)] shrink-0" />
             <div className="relative">
               <select
                 value={activeCategory}
                 onChange={(e) => setSelectedCategory(normalizeCategory(e.target.value))}
-                className="appearance-none ps-3 pe-9 py-2.5 bg-[var(--bg-primary)] border border-[var(--accent-sand)] text-xs text-[var(--text-primary)] focus:border-[var(--accent-gold)] focus:outline-hidden cursor-pointer"
+                className="appearance-none ps-3 pe-8 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-xs font-semibold text-[var(--brand-primary)] focus:border-[var(--brand-primary)] focus:outline-hidden cursor-pointer shadow-2xs"
               >
                 <option value="all">{t("allCategories")}</option>
                 {categories.map((cat) => (
@@ -218,19 +225,21 @@ export function ProductGrid({
               </select>
               <RiArrowDownSLine
                 aria-hidden="true"
-                className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+                className="pointer-events-none absolute end-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--brand-secondary)]"
               />
             </div>
           </div>
 
           {/* Sort By */}
           <div className="flex items-center gap-2">
-            <span className="text-xs text-[var(--text-muted)] hidden sm:inline">{t("sortBy")}:</span>
+            <span className="text-xs font-medium text-[var(--text-secondary)] hidden sm:inline">
+              {t("sortBy")}:
+            </span>
             <div className="relative">
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="appearance-none ps-3 pe-9 py-2.5 bg-[var(--bg-primary)] border border-[var(--accent-sand)] text-xs text-[var(--text-primary)] focus:border-[var(--accent-gold)] focus:outline-hidden cursor-pointer font-medium"
+                className="appearance-none ps-3 pe-8 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-xs font-semibold text-[var(--brand-primary)] focus:border-[var(--brand-primary)] focus:outline-hidden cursor-pointer shadow-2xs"
               >
                 <option value="featured">{t("sortFeatured")}</option>
                 <option value="price-low">{t("sortPriceLow")}</option>
@@ -239,7 +248,7 @@ export function ProductGrid({
               </select>
               <RiArrowDownSLine
                 aria-hidden="true"
-                className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+                className="pointer-events-none absolute end-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--brand-secondary)]"
               />
             </div>
           </div>
@@ -247,13 +256,13 @@ export function ProductGrid({
       </FadeIn>
 
       {/* Category Pills Bar */}
-      <FadeIn delay={0.1} duration={0.5} className="flex items-center gap-2 overflow-x-auto pb-2">
+      <FadeIn delay={0.1} duration={0.4} className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
         <button
           onClick={() => setSelectedCategory("all")}
-          className={`px-4 py-2 text-xs uppercase tracking-wider font-semibold transition-all duration-300 shrink-0 cursor-pointer ${
+          className={`px-4 py-2 text-xs font-bold rounded-full transition-all duration-200 shrink-0 cursor-pointer ${
             activeCategory === "all"
-              ? "bg-[var(--bg-dark)] text-[var(--text-light)] shadow-sm"
-              : "bg-[var(--bg-card)] border border-[var(--accent-sand)] text-[var(--text-primary)] hover:border-[var(--accent-gold-deep)]"
+              ? "bg-[var(--brand-primary)] text-white shadow-xs"
+              : "bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--brand-primary)] hover:border-[var(--brand-secondary)] hover:bg-[var(--color-secondary-mint)]/30"
           }`}
         >
           {t("allCategories")}
@@ -262,10 +271,10 @@ export function ProductGrid({
           <button
             key={cat}
             onClick={() => setSelectedCategory(cat)}
-            className={`px-4 py-2 text-xs uppercase tracking-wider font-semibold transition-all duration-300 shrink-0 cursor-pointer ${
+            className={`px-4 py-2 text-xs font-bold rounded-full transition-all duration-200 shrink-0 cursor-pointer ${
               activeCategory === cat
-                ? "bg-[var(--bg-dark)] text-[var(--text-light)] shadow-sm"
-                : "bg-[var(--bg-card)] border border-[var(--accent-sand)] text-[var(--text-primary)] hover:border-[var(--accent-gold-deep)]"
+                ? "bg-[var(--brand-primary)] text-white shadow-xs"
+                : "bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--brand-primary)] hover:border-[var(--brand-secondary)] hover:bg-[var(--color-secondary-mint)]/30"
             }`}
           >
             {cat}
@@ -275,11 +284,21 @@ export function ProductGrid({
 
       {/* Results Count & Product Grid */}
       {filteredProducts.length === 0 ? (
-        <FadeIn className="text-center py-20 bg-[var(--bg-card)] border border-[var(--accent-sand)] p-8 space-y-4">
-          <p className="text-base text-[var(--text-secondary)] font-serif">{t("noProductsFound")}</p>
+        <FadeIn className="text-center py-16 sm:py-20 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-8 space-y-4 shadow-xs">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-secondary-mint)] text-[var(--brand-primary)]">
+            <RiShoppingBag3Line className="h-7 w-7" />
+          </div>
+          <div className="space-y-1">
+            <h3 className="text-base sm:text-lg font-bold text-[var(--brand-primary)]">
+              {isRtl ? "لم يتم العثور على منتجات في لؤطة هوم" : "No homeware products found"}
+            </h3>
+            <p className="text-xs text-[var(--text-secondary)] max-w-md mx-auto">
+              {t("noProductsFound")}
+            </p>
+          </div>
           <button
             onClick={clearAllFilters}
-            className="px-6 py-3 bg-[var(--bg-dark)] text-[var(--text-light)] text-xs uppercase tracking-widest font-semibold hover:bg-[var(--accent-gold-dark)] transition-colors cursor-pointer"
+            className="rounded-xl px-6 py-2.5 bg-[var(--brand-primary)] text-white text-xs font-bold hover:bg-[var(--brand-primary-dark)] transition-all cursor-pointer shadow-xs active:scale-95"
           >
             {t("clearFilters")}
           </button>
@@ -287,7 +306,7 @@ export function ProductGrid({
       ) : (
         <StaggerContainer
           key={`${activeCategory}-${searchQuery}-${sortBy}`}
-          stagger={0.08}
+          stagger={0.06}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
         >
           {filteredProducts.map((product, idx) => (

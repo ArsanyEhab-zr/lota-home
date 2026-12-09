@@ -22,7 +22,7 @@ import { markPendingMetaPurchase } from "@/lib/metaPurchase";
 import toast from "react-hot-toast";
 import {
   RiUserLine,
-  RiShoppingBag3Line,
+  RiShoppingCart2Line,
   RiLockLine,
   RiArrowRightLine,
   RiArrowLeftLine,
@@ -95,23 +95,12 @@ export function CheckoutForm() {
     return siteSettingsResponse?.data.paymentMethods ?? [];
   }, [siteSettingsResponse?.data.paymentMethods]);
 
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("card");
-
-  useEffect(() => {
-    if (configuredPaymentMethods.length > 0) {
-      const currentAvailable = configuredPaymentMethods.some(
-        (m) => m.id === paymentMethod && Boolean(m.availableForCheckout ?? m.enabled)
-      );
-      if (!currentAvailable) {
-        const firstAvailable = configuredPaymentMethods.find(
-          (m) => Boolean(m.availableForCheckout ?? m.enabled)
-        );
-        if (firstAvailable) {
-          setPaymentMethod(firstAvailable.id);
-        }
-      }
-    }
-  }, [configuredPaymentMethods, paymentMethod]);
+  const [preferredPaymentMethod, setPaymentMethod] = useState<PaymentMethod>("card");
+  const paymentMethod = configuredPaymentMethods.some(
+    (method) => method.id === preferredPaymentMethod && Boolean(method.availableForCheckout ?? method.enabled)
+  ) ? preferredPaymentMethod : configuredPaymentMethods.find(
+    (method) => Boolean(method.availableForCheckout ?? method.enabled)
+  )?.id ?? preferredPaymentMethod;
 
   const isSelectedPaymentMethodAvailable = useMemo(() => {
     if (arePaymentMethodsLoading) return false;
@@ -127,13 +116,13 @@ export function CheckoutForm() {
   if (items.length === 0) {
     return (
       <div className="py-20 text-center space-y-4 max-w-md mx-auto">
-        <div className="w-16 h-16 rounded-full bg-[var(--bg-secondary)] flex items-center justify-center mx-auto text-[var(--accent-gold)]">
-          <RiShoppingBag3Line className="w-8 h-8" />
+        <div className="w-16 h-16 rounded-full bg-[var(--brand-mint)] flex items-center justify-center mx-auto text-[var(--brand-primary)]">
+          <RiShoppingCart2Line className="w-8 h-8" />
         </div>
-        <h3 className="font-serif text-xl font-bold text-[var(--text-primary)]">{t("errors.cartEmpty")}</h3>
+        <h3 className="text-xl font-bold text-[var(--brand-primary)]">{t("errors.cartEmpty")}</h3>
         <button
           onClick={() => router.push("/products")}
-          className="px-8 py-3.5 bg-[var(--bg-dark)] text-[var(--text-light)] text-xs uppercase tracking-widest font-semibold hover:bg-[var(--accent-gold-dark)] transition-colors"
+          className="px-8 py-3.5 bg-[var(--brand-primary)] text-white text-xs font-bold rounded-2xl hover:bg-[var(--brand-primary-dark)] active:scale-98 transition-all duration-200 shadow-md cursor-pointer"
         >
           {tc("continueShopping")}
         </button>
@@ -256,13 +245,13 @@ export function CheckoutForm() {
         {/* Left Form Columns */}
         <div className="lg:col-span-7 space-y-8">
           {/* Step 1: Customer Information */}
-          <div className="bg-[var(--bg-card)] p-6 sm:p-8 border border-[var(--accent-sand)] shadow-xs space-y-5">
-            <div className="flex items-center justify-between border-b border-[var(--accent-sand)] pb-4">
-              <h3 className="font-serif text-base sm:text-lg font-bold text-[var(--text-primary)] flex items-center gap-2">
-                <RiUserLine className="w-5 h-5 text-[var(--accent-gold)]" />
+          <div className="bg-[var(--bg-card)] p-6 sm:p-8 rounded-2xl border border-[var(--border-subtle)] shadow-xs space-y-5">
+            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
+              <h3 className="text-base sm:text-lg font-bold text-[var(--brand-primary)] flex items-center gap-2">
+                <RiUserLine className="w-5 h-5 text-[var(--brand-primary)]" />
                 <span>{t("customerInfo")}</span>
               </h3>
-              <span className="text-[11px] uppercase tracking-wider text-[var(--accent-gold)] font-semibold">
+              <span className="text-[11px] uppercase tracking-wider text-[var(--brand-primary)] font-semibold bg-[var(--brand-mint)]/60 px-3 py-1 rounded-full">
                 {locale === "ar" ? "طلب كضيف سريع" : "Express Guest Checkout"}
               </span>
             </div>
@@ -278,8 +267,8 @@ export function CheckoutForm() {
                   value={customer.fullName}
                   onChange={(e) => setCustomer({ ...customer, fullName: e.target.value })}
                   placeholder={t("fullName")}
-                  className={`w-full px-4 py-3 bg-[var(--bg-primary)] border text-xs text-[var(--text-primary)] focus:border-[var(--accent-gold)] focus:outline-hidden ${
-                    errors.fullName ? "border-red-500" : "border-[var(--accent-sand)]"
+                  className={`w-full px-4 py-3 bg-[var(--bg-secondary)] rounded-xl border text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand-primary)] focus:ring-1 focus:ring-[var(--brand-primary)] focus:outline-hidden transition-all ${
+                    errors.fullName ? "border-red-500" : "border-[var(--border-subtle)]"
                   }`}
                 />
               </div>
@@ -294,8 +283,8 @@ export function CheckoutForm() {
                   value={customer.phone}
                   onChange={(e) => setCustomer({ ...customer, phone: e.target.value })}
                   placeholder={t("phonePlaceholder")}
-                  className={`w-full px-4 py-3 bg-[var(--bg-primary)] border text-xs text-[var(--text-primary)] focus:border-[var(--accent-gold)] focus:outline-hidden ${
-                    errors.phone ? "border-red-500" : "border-[var(--accent-sand)]"
+                  className={`w-full px-4 py-3 bg-[var(--bg-secondary)] rounded-xl border text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand-primary)] focus:ring-1 focus:ring-[var(--brand-primary)] focus:outline-hidden transition-all ${
+                    errors.phone ? "border-red-500" : "border-[var(--border-subtle)]"
                   }`}
                 />
               </div>
@@ -310,7 +299,7 @@ export function CheckoutForm() {
                 value={customer.email}
                 onChange={(e) => setCustomer({ ...customer, email: e.target.value })}
                 placeholder="yourname@example.com"
-                className="w-full px-4 py-3 bg-[var(--bg-primary)] border border-[var(--accent-sand)] text-xs text-[var(--text-primary)] focus:border-[var(--accent-gold)] focus:outline-hidden"
+                className="w-full px-4 py-3 bg-[var(--bg-secondary)] rounded-xl border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand-primary)] focus:ring-1 focus:ring-[var(--brand-primary)] focus:outline-hidden transition-all"
               />
               <p className="text-[11px] text-[var(--text-muted)] mt-1">
                 {locale === "ar"
@@ -321,7 +310,7 @@ export function CheckoutForm() {
           </div>
 
           {/* Step 2: Delivery Addresses */}
-          <div className="bg-[var(--bg-card)] p-6 sm:p-8 border border-[var(--accent-sand)] shadow-xs">
+          <div className="bg-[var(--bg-card)] p-6 sm:p-8 rounded-2xl border border-[var(--border-subtle)] shadow-xs">
             <AddressSelector
               addresses={addresses}
               selectedAddress={selectedAddress}
@@ -341,12 +330,12 @@ export function CheckoutForm() {
           </div>
 
           {/* Step 3: Payment Section */}
-          <div className="bg-[var(--bg-card)] p-6 sm:p-8 border border-[var(--accent-sand)] shadow-xs">
+          <div className="bg-[var(--bg-card)] p-6 sm:p-8 rounded-2xl border border-[var(--border-subtle)] shadow-xs">
             <PaymentSection value={paymentMethod} onChange={setPaymentMethod} />
           </div>
 
           {/* Step 4: Optional Delivery Instructions */}
-          <div className="bg-[var(--bg-card)] p-6 sm:p-8 border border-[var(--accent-sand)] shadow-xs space-y-2">
+          <div className="bg-[var(--bg-card)] p-6 sm:p-8 rounded-2xl border border-[var(--border-subtle)] shadow-xs space-y-2">
             <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
               {t("orderNotes")}
             </label>
@@ -355,7 +344,7 @@ export function CheckoutForm() {
               value={orderNotes}
               onChange={(e) => setOrderNotes(e.target.value)}
               placeholder={locale === "ar" ? "أي تعليمات خاصة لمندوب التوصيل..." : "Special delivery notes or gate codes..."}
-              className="w-full px-4 py-3 bg-[var(--bg-primary)] border border-[var(--accent-sand)] text-xs text-[var(--text-primary)] focus:border-[var(--accent-gold)] focus:outline-hidden resize-none"
+              className="w-full px-4 py-3 bg-[var(--bg-secondary)] rounded-xl border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand-primary)] focus:ring-1 focus:ring-[var(--brand-primary)] focus:outline-hidden resize-none transition-all"
             />
           </div>
         </div>
@@ -374,9 +363,9 @@ export function CheckoutForm() {
                 arePaymentMethodsLoading ||
                 !isSelectedPaymentMethodAvailable
               }
-              className="w-full flex items-center justify-center gap-3 py-4 bg-[var(--bg-dark)] text-[var(--text-light)] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[var(--accent-gold-dark)] transition-all duration-300 disabled:opacity-50 shadow-xl cursor-pointer"
+              className="w-full flex items-center justify-center gap-3 py-4 bg-[var(--brand-primary)] text-white text-sm font-bold rounded-2xl hover:bg-[var(--brand-primary-dark)] active:scale-98 transition-all duration-200 disabled:opacity-50 shadow-lg hover:shadow-xl cursor-pointer"
             >
-              <RiLockLine className="w-4 h-4 text-[var(--accent-gold)]" />
+              <RiLockLine className="w-4 h-4 text-[var(--brand-peach)]" />
               <span>
                 {isSubmitting
                   ? t("processingOrder")
@@ -393,14 +382,14 @@ export function CheckoutForm() {
               {t("agreeTermsPrefix")}
               <Link
                 href="/privacy-policy"
-                className="font-medium text-[var(--accent-gold)] underline underline-offset-2 transition-colors hover:text-[var(--accent-gold-light)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-gold)]"
+                className="font-medium text-[var(--brand-primary)] underline underline-offset-2 transition-colors hover:text-[var(--brand-primary-light)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)]"
               >
                 {t("agreeTermsPrivacyLink")}
               </Link>
               {t("agreeTermsConnector")}
               <Link
                 href="/delivery-shipping-policy"
-                className="font-medium text-[var(--accent-gold)] underline underline-offset-2 transition-colors hover:text-[var(--accent-gold-light)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-gold)]"
+                className="font-medium text-[var(--brand-primary)] underline underline-offset-2 transition-colors hover:text-[var(--brand-primary-light)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)]"
               >
                 {t("agreeTermsDeliveryLink")}
               </Link>

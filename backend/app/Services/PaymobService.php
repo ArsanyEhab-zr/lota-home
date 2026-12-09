@@ -55,7 +55,7 @@ class PaymobService
                 : ($item->variant_name ?: $item->variant_name_ar);
 
             return [
-                'name' => mb_substr($title ?: 'Gazelle Product', 0, 100),
+                'name' => mb_substr($title ?: 'Lota Home Product', 0, 100),
                 'amount' => (int) round(((float) $item->unit_price) * 100),
                 'description' => mb_substr($variant ?: 'Standard', 0, 250),
                 'quantity' => (int) $item->quantity,
@@ -75,9 +75,9 @@ class PaymobService
         $customerSnapshot = (array) ($order->customer_snapshot ?? []);
         $addressSnapshot = (array) ($order->delivery_address_snapshot ?? []);
 
-        $fullName = trim((string) ($customerSnapshot['fullName'] ?? 'Gazelle Customer'));
+        $fullName = trim((string) ($customerSnapshot['fullName'] ?? 'Lota Home Customer'));
         $nameParts = explode(' ', $fullName, 2);
-        $firstName = $nameParts[0] ?: 'Gazelle';
+        $firstName = $nameParts[0] ?: 'Lota Home';
         $lastName = isset($nameParts[1]) && trim($nameParts[1]) !== '' ? trim($nameParts[1]) : 'Customer';
 
         $rawPhone = preg_replace('/\D+/', '', (string) ($customerSnapshot['phone'] ?? '01000000000')) ?: '01000000000';
@@ -85,7 +85,7 @@ class PaymobService
 
         $email = filled($customerSnapshot['email'] ?? null)
             ? trim((string) $customerSnapshot['email'])
-            : 'order_' . strtolower(str_replace('-', '_', $order->order_number)) . '@gazelleleathers-eg.com';
+            : 'order_' . strtolower(str_replace('-', '_', $order->order_number)) . '@locta-eg.com';
 
         $city = (string) ($addressSnapshot['city'] ?? 'Cairo');
         $street = (string) ($addressSnapshot['street'] ?? 'Street');

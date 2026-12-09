@@ -29,8 +29,6 @@ export interface Product {
   price: number;
   compareAtPrice?: number;
   currency: string;
-  collectionId: string;
-  collectionSlug: string;
   category: string;
   categoryAr: string;
   images: Array<string | null>;
@@ -50,18 +48,6 @@ export interface Product {
   careAr: string;
   stock: number;
   variants: ProductVariant[];
-}
-
-export interface Collection {
-  id: string;
-  slug: string;
-  title: string;
-  titleAr: string;
-  description: string;
-  descriptionAr: string;
-  image: string | null;
-  itemCount: number;
-  featured: boolean;
 }
 
 export interface Address {

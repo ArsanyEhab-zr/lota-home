@@ -21,11 +21,6 @@ class Product extends Model
         ];
     }
 
-    public function collection(): BelongsTo
-    {
-        return $this->belongsTo(Collection::class);
-    }
-
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);

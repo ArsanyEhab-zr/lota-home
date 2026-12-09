@@ -13,8 +13,8 @@ class DeliveryCitiesApiTest extends TestCase
     public function test_site_settings_returns_only_active_delivery_cities_in_the_requested_language(): void
     {
         SiteSetting::query()->create([
-            'brand_name_ar' => 'غزال',
-            'brand_name_en' => 'Gazelle',
+            'brand_name_ar' => 'لؤطة هوم',
+            'brand_name_en' => 'Lota Home',
             'default_locale' => 'ar',
             'ar_enabled' => true,
             'en_enabled' => true,
@@ -42,8 +42,8 @@ class DeliveryCitiesApiTest extends TestCase
     public function test_legacy_site_settings_keep_the_existing_checkout_city_options(): void
     {
         SiteSetting::query()->create([
-            'brand_name_ar' => 'غزال',
-            'brand_name_en' => 'Gazelle',
+            'brand_name_ar' => 'لؤطة هوم',
+            'brand_name_en' => 'Lota Home',
             'default_locale' => 'ar',
             'ar_enabled' => true,
             'en_enabled' => true,
